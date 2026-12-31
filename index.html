@@ -793,6 +793,7 @@ const PX = W.pix = {
     amber: ['#885b39', '#b5661b', '#e8971c', '#f6bb4a', '#ffdf96'],             // growth, lamps, brass
     pink:  ['#5a1f4a', '#962a5e', '#d5427f', '#ea7fa9', '#f7bcd2'],             // product
     red:   ['#55212f', '#8f3034', '#c4503c', '#e07a5e', '#f2b494'],             // brick, the walker's jacket
+    rose:  ['#7a4450', '#b06d74', '#d8959a', '#f0b9ba', '#fbd9d6'],             // the walker's shirt
     skin:  ['#604235', '#a8674a', '#d99873', '#f0c8a4', '#f6efdd'],
   },
   /* evening light is a second coat of paint on the same palette, not a new set of colours: [shade tint, light tint] */
@@ -2448,9 +2449,9 @@ class Figure {
   model(g, o) {
     const B = (k, f) => { g.bone(k); f(g); }, sk = o.skin, sh = o.shirt, sd = tone(sh, -.10), pn = o.pants;
     B(0, g => g.box(0, -.10, 0, .37, .22, .26, { c: pn, b: .05 }));
-    B(1, g => { g.box(0, 0, 0, .42, .47, .27, { c: sh, b: .08, t: [.96, .96] }); g.box(0, .45, 0, .16, .08, .15, { c: sk }); if (o.jacket) for (const q of [-1, 1]) g.box(q * .125, .01, .02, .175, .455, .275, { c: o.jacket, b: .05 }); if (o.tie) g.box(0, .1, .132, .06, .32, .02, { c: o.tie }); });
+    B(1, g => { g.box(0, 0, 0, .42, .47, .27, { c: sh, b: .08, t: [.96, .96] }); g.box(0, .45, 0, .16, .08, .15, { c: sk }); if (o.jacket) for (const q of [-1, 1]) g.box(q * .125, .01, .02, .175, .455, .275, { c: o.jacket, b: .05 }); if (o.collar) for (const q of [-1, 1]) g.box(q * .065, .40, .10, .09, .075, .07, { c: o.collar, b: .015 }); if (o.tie) g.box(0, .1, .132, .06, .32, .02, { c: o.tie }); });
     B(2, g => {
-      g.box(0, 0, 0, .40, .41, .38, { c: sk, b: .12 }); g.box(0, .27, -.02, .44, .19, .43, { c: o.hair, b: .085 }); g.box(0, .07, -.17, .42, .30, .12, { c: o.hair, b: .05 }); g.box(.05, .305, .13, .30, .10, .15, { c: o.hair, b: .045 });
+      g.box(0, 0, 0, .40, .41, .38, { c: sk, b: .12 }); if (o.bald) { g.box(0, .25, -.02, .385, .20, .37, { c: sk, b: .11 }); g.box(0, .06, -.06, .39, .30, .32, { c: sk, b: .1 }); for (const q of [-1, 1]) g.box(q * .09, .262, .186, .085, .022, .014, { c: o.hair }); } else { g.box(0, .27, -.02, .44, .19, .43, { c: o.hair, b: .085 }); g.box(0, .07, -.17, .42, .30, .12, { c: o.hair, b: .05 }); g.box(.05, .305, .13, .30, .10, .15, { c: o.hair, b: .045 }); } if (o.moustache) g.box(0, .082, .192, .17, .036, .03, { c: o.hair, b: .01 });
       for (const q of [-1, 1]) { g.box(q * .09, .165, .187, .05, .075, .012, { c: '#2a2628' }); g.box(q * .215, .13, .01, .04, .09, .08, { c: sk, b: .015 }); } g.box(0, .115, .19, .05, .05, .035, { c: tone(sk, -.08), b: .012 });
       if (o.beard) { g.box(0, -.015, .085, .36, .13, .22, { c: o.hair, b: .05 }); } if (o.glasses) { for (const q of [-1, 1]) g.push().at(q * .09, .2, .2).rx(Math.PI / 2).ring(0, 0, 0, .068, .012, { n: 10, m: 4, c: '#2a2628' }).pop(); g.box(0, .195, .2, .05, .014, .014, { c: '#2a2628' }); }
       if (o.cap) { g.box(0, .29, 0, .455, .18, .45, { c: o.cap, b: .08 }); g.box(0, .29, .27, .32, .035, .18, { c: tone(o.cap, -.12) }); } if (o.long) g.box(0, -.14, -.16, .39, .36, .13, { c: o.hair, b: .05 });
@@ -2948,7 +2949,7 @@ W.places.greenhouse = {
     p.fl = p.part(last.x, 4, last.z, g => { g.push().rx(Math.PI / 2); g.cyl(0, -.2, 0, .1, .3, .2, { n: 8, c: C.leaf[0] }); g.lathe(0, 0, 0, [[.36, -.02], [.36, .1], [.22, .19], [0, .22]], { n: 12, cols: ['#7d5434', '#8d6038', '#6a4730'] }); g.pop(); });
     p.pet = [p.part(0, 0, 0, g => petals(g, 11, .26, 1.08, .19, .16, amber, 0), p.fl), p.part(0, 0, .05, g => petals(g, 11, .26, .84, .16, .26, tone(amber, .22), .5), p.fl)];
     /* its tag on a string */
-    p.tag = p.part(last.x, 2, last.z, g => { g.box(0, -.16, 0, .02, .2, .02, { c: C.woodD }); g.glow(.3).text('Free eSign', 0, -.36, .05, .34, { bg: '#fffaf0', c: C.ink, pad: .13 }).glow(0); g.box(0, -.155, .01, .16, .05, .1, { c: amber }); });
+    p.tag = p.part(last.x, 2, last.z, g => { g.box(0, -.16, 0, .02, .2, .02, { c: C.woodD }); g.glow(.3).text('Free eSign', -.88, -.36, .05, .34, { bg: '#fffaf0', c: C.ink, pad: .13 }).glow(0);   /* the tag hangs by its right corner: set in the middle, a post of the house stood in front of its last letter */ g.box(0, -.155, .01, .16, .05, .1, { c: amber }); });
 
     /* the roof: seven front panes on their own hinges, the back slope in one piece, glazed */
     const frame = g => { const w = 1.76, z = k => .1 + k * (sl - .1); for (const q of [-1, 0, 1]) g.box(q * (w / 2 - .04), 0, z(.5), q ? .08 : .045, .07, sl - .1, { c: q ? white : shade }); for (const k of [.02, .35, .68]) g.box(0, .005, z(k), w - .08, .06, k < .1 ? .08 : .045, { c: white }); g.box(0, -.04, z(.985), w + .02, .13, .13, { c: white }); };
@@ -3032,8 +3033,8 @@ W.places.hall = {
 
     /* two benches for the teams who wait their turn */
     for (const z of [-.75, .45]) { g.box(-3.3, F + .36, z, 2.7, .08, .42, { c: C.wood, b: .02 }).box(-3.3, F + .43, z, 2.5, .06, .36, { c: slate, b: .02 }); for (const q of [-1, 1]) g.box(-3.3 + q * 1.05, F, z, .1, .36, .36, { c: C.woodD }); }
-    /* the banner on the wall */
-    g.push().at(3.05, F, Z0 + .3); g.box(0, 3.17, .04, 2.5, .07, .07, { c: C.woodD }); K.screen(g, 0, 1.98, .03, 2.2, 2.28, 'hall-ban', (c, w, h) => { c.fillStyle = '#41568a'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8a13a'; c.fillRect(0, h * .90, w, h * .10); c.fillStyle = '#fbf7ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; const T = (s, y, k) => { c.font = `700 ${h * k}px system-ui, sans-serif`; c.fillText(s, w / 2, h * y, w * .88); }; T('Venture Day', .20, .15); T('Poland', .43, .15); T('2026', .68, .23); }, { px: 220, glow: false, frame: '#41568a', th: .04 }); g.pop();
+    /* the banner on the wall, far enough from the east wall that the wall does not stand in front of its year */
+    g.push().at(1.2, F, Z0 + .3); g.box(0, 3.17, .04, 2.5, .07, .07, { c: C.woodD }); K.screen(g, 0, 1.98, .03, 2.2, 2.28, 'hall-ban', (c, w, h) => { c.fillStyle = '#41568a'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8a13a'; c.fillRect(0, h * .90, w, h * .10); c.fillStyle = '#fbf7ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; const T = (s, y, k) => { c.font = `700 ${h * k}px system-ui, sans-serif`; c.fillText(s, w / 2, h * y, w * .88); }; T('Venture Day', .20, .15); T('Poland', .43, .15); T('2026', .68, .23); }, { px: 220, glow: false, frame: '#41568a', th: .04 }); g.pop();
 
     /* right: the jury table under a slate cloth; the chair nearest to us is free and is his */
     const tx = 1.95, tz = -1.4, tl = 3.9; g.box(tx, F, tz, .98, .76, tl, { c: slate, top: tone(slate, .12), b: .03 }); for (let i = 0; i < 13; i++) g.box(tx - .485, F + .03, tz - tl / 2 + .15 + i * .3, .05, .69, .11, { c: tone(slate, i % 2 ? .1 : .04) }); for (let i = 0; i < 3; i++) g.box(tx - .3 + i * .3, F + .03, tz + tl / 2 - .01, .11, .69, .05, { c: tone(slate, .08) });
@@ -3665,7 +3666,7 @@ W.places.stage = {
     p.scr = p.part(3.05, F, -1.25, g => {
       for (const q of [-1, 1]) g.box(q * .95, 0, -.06, .09, 1.2, .09, { c: C.ink }).box(q * .95, 0, 0, .14, .06, .8, { c: C.ink });
       K.screen(g, 0, 2.02, 0, 2.75, 1.85, 'stage-scr', (c, w, h) => { c.fillStyle = '#263047'; c.fillRect(0, 0, w, h); c.fillStyle = '#fbf3e0'; c.font = `700 ${h * .105}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Working with customer churn', w / 2, h * .13, w * .92); c.strokeStyle = 'rgba(255,255,255,.13)'; c.lineWidth = 2; for (let i = 0; i < 4; i++) { const y = h * (.30 + i * .17); c.beginPath(); c.moveTo(w * .08, y); c.lineTo(w * .92, y); c.stroke(); } c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(w * .08, h * .25); c.lineTo(w * .08, h * .9); c.lineTo(w * .92, h * .9); c.stroke(); }, { px: 220 });
-    }); p.scr.ry = -.38;
+    }); p.scr.ry = .15;   /* turned to the camera that rests here: seen edge on, the board stood in front of the last letter of its own title */
     p.curve = Array.from({ length: 8 }, () => p.part(0, 0, .06, g => g.glow(1).box(.5, -.04, 0, 1, .08, .02, { c: '#f5b13d' }).glow(0), p.scr));
     p.sec = 0;
   },
@@ -4162,7 +4163,7 @@ W.toolModel = (g, id) => {
 };
 const Hero = W.hero = {
   x: 0, y: 0, z: 0, ry: 0, v: 0, vx: 0, vz: 0, route: null, along: 0, cruise: 4.6, keys: { x: 0, z: 0, run: false }, s: 0, maxS: 0, near: null, inside: null, tools: {}, fly: [], moved: 0, day: 0,
-  look: { skin: '#eec39d', hair: '#4a3528', shirt: '#efe8da', jacket: '#c4553f', pants: '#34405a', pack: '#c9962f', shoes: '#4a3a34', seed: 1 },
+  look: { skin: '#f0c8a4', hair: '#b17d4d', bald: true, moustache: true, shirt: '#f0b9ba', collar: '#fbd9d6', pants: '#34405a', pack: '#c9962f', shoes: '#4a3a34', seed: 1 },
   init() {
     const f = this.fig = new Figure(this.look), g = f.g; TOOLS.forEach((id, i) => { g.bone(12 + i); W.toolModel(g, id); }); g.bone(0);
     f.mesh = R.addDynamic(g, f.bones, { wr: 6, wc: [0, 0, 0], person: true }); this.seat = [[-.235, .02, -.13, 0, Math.PI / 2, 0], [.245, -.02, -.12, 0, -Math.PI / 2, 0], [-.09, .40, -.13, 0, .3, .1], [.12, .42, -.12, 0, -.25, -.12]].map(a => new Mat().t(a[0], a[1], a[2]).ry(a[4]).rz(a[5]).s(a[1] > .3 ? 1.05 : .9)); this.tmp = new Mat(); this.hid = new Float32Array(16);
