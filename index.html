@@ -16,6 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b8aa0">
+<link rel="alternate" type="application/atom+xml" title="Sergey Keller" href="https://sergeykeller.com/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://sergeykeller.com/#website","url":"https://sergeykeller.com/","name":"Sergey Keller","publisher":{"@type":"Person","@id":"https://sergeykeller.com/#person","name":"Sergey Keller","url":"https://sergeykeller.com/about/"}}</script>
 <style>
 :root{
   --paper:#fffcf6; --ink:#22252e; --mute:#5f6370; --line:#e6ddcd; --road:#d9cbb0; --soft:#f6efe2; --btn:#22252e; --btnink:#fffcf6;
@@ -51,12 +53,13 @@ h1{font:400 40.5px/40px var(--disp);margin-top:8px;text-wrap:balance}
 .big{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;background:var(--btn);color:var(--btnink);font-weight:500;font-size:15px;text-decoration:none;transition:background-color .15s var(--ease),filter .15s var(--ease)}
 .big.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 @media (hover:hover){.big:hover{background:color-mix(in srgb,var(--btn) 82%,var(--paper))}.big.quiet:hover{background:var(--soft);filter:none}}
-.proof{margin-top:16px;font-size:13px;line-height:20px;color:var(--mute)} .proof a{white-space:nowrap}
-.fine{margin-top:12px;font-size:13px;line-height:20px;color:var(--mute)} .text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;min-height:32px;color:inherit}
+.fine{margin-top:12px;font-size:13px;line-height:20px;color:var(--mute)}
+/* the text pages behind the map: five plain links under the proof line, in the panel and on the plain page alike */
+.pages{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:12px;font-size:13px;line-height:20px;font-weight:500} .pages a{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap}
+@media (pointer:coarse){.pages a{min-height:44px}} .text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;min-height:32px;color:inherit}
 .roadhead{margin-top:32px;font:400 27px/28px var(--disp)}
 .key{display:block;text-wrap:balance;margin-top:8px;font-size:13px;line-height:24px;color:var(--mute)}
 .key li{display:inline-flex;align-items:center;gap:6px;margin-right:10px;line-height:20px;white-space:nowrap;vertical-align:top} .key li:last-child{margin-right:0} .key li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot)}
-.legend{margin-top:8px;font-size:13px;line-height:20px;color:var(--mute)}
 article{--tone:var(--slate)} article[data-tone=code]{--tone:var(--code)} article[data-tone=data]{--tone:var(--data)} article[data-tone=growth]{--tone:var(--growth)} article[data-tone=product]{--tone:var(--product)}
 article h2{font:400 40.5px/40px var(--disp);text-wrap:balance}
 article p{margin-top:12px;font-size:15px;line-height:24px} article h3{margin-top:20px;font-size:16px;font-weight:600}
@@ -71,7 +74,7 @@ html:not(.live) body{display:block} html:not(.live) #stage,html:not(.live) .js,h
 html:not(.live) #panel{max-width:680px;margin:0 auto;padding:24px 20px 64px}
 html:not(.live) #head{display:flex;justify-content:space-between;margin-bottom:28px;font-weight:600}
 html:not(.live) #stories article{padding:28px 0;border-top:1px solid var(--line)} html:not(.live) #stories{margin-top:28px}
-html:not(.live) .legend,html:not(.live) .key,html:not(.live) .roadhead,html:not(.live) #road,html:not(.live) .asread{display:none} .live .aswalk{display:none}
+html:not(.live) .key,html:not(.live) .roadhead,html:not(.live) #road,html:not(.live) .asread{display:none} .live .aswalk{display:none}
 
 /* ---- live: the map fills the window ---- */
 .live,.live body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y} #pins,#tools,#enter,#hint,#grip,#size{touch-action:none}
@@ -128,6 +131,10 @@ html:not(.live) .legend,html:not(.live) .key,html:not(.live) .roadhead,html:not(
 @media (hover:hover){#mapbtn:not([aria-pressed=true]):hover{background:var(--soft)}}
 #tools.folded #minifold svg{transform:rotate(180deg)}
 #hint{position:fixed;z-index:2;left:calc(var(--pw) + (100% - var(--pw) - 192px)/2);top:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - var(--pw) - 240px);background:#22252eee;color:#fff;font-size:14px;line-height:20px;text-align:center;padding:8px 16px;border-radius:8px;animation:rise .3s var(--ease)}
+/* the keys as they lie on the keyboard: one above three; then the mouse, twice */
+#hint .how{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:4px 0} #hint .how>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap} #hint .how svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#hint .keys{display:grid;grid-template-columns:repeat(3,20px);gap:2px} #hint .keys kbd{display:grid;place-items:center;height:20px;margin:0;padding:0;border-radius:4px;background:#fffdf8;color:#22252e;box-shadow:0 2px 0 #a9a599;font:500 11px/1 var(--sans)} #hint .keys kbd:first-child{grid-column:2} #hint .keys kbd:nth-child(2){grid-column:1} #hint .keys svg{width:12px;height:12px} #hint .keys+.keys{margin-right:4px}
+#hint .mouse{width:20px;height:28px} #hint .mouse .f{fill:currentColor;stroke:none}
 #hint kbd,#enter kbd{font:500 12px/1 var(--sans);padding:3px 6px;border-radius:4px;background:rgba(255,255,255,.18);margin:0 1px}
 #enter{position:fixed;z-index:2;left:0;top:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 16px;border-radius:20px;background:#22252e;color:#fff;font-weight:500;font-size:14px;box-shadow:0 6px 20px rgba(20,18,12,.35);will-change:transform;white-space:nowrap} #enter::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;background:#22252e;transform:rotate(45deg);border-radius:3px;z-index:-1}
 
@@ -138,6 +145,16 @@ html:not(.live) .legend,html:not(.live) .key,html:not(.live) .roadhead,html:not(
 .pin button::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--paper);transform:rotate(45deg);border-radius:2px} .pin b{display:block;font:500 11px/14px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)} .pin span{display:block;font-size:13px;line-height:16px;font-weight:500}
 .pin.now button{background:var(--btn);color:var(--btnink)} .pin.now button::after{background:var(--btn)} .pin.now b{color:inherit;opacity:.8} @media (hover:hover){.pin:hover{z-index:60!important}.pin button:hover{box-shadow:0 0 0 2px var(--dot),0 6px 18px rgba(34,30,20,.34)}}
 .pin.you{z-index:2} .pin.you em{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#c4553f;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(0,0,0,.4)}
+.pin button{animation:pin .3s var(--ease)} @keyframes pin{from{opacity:0}}
+/* the whole map: year and name in one line, so low that neighbours along the road clear each other */
+#pins.all .pin button{display:flex;gap:4px;padding:1px 6px 2px;border-top-width:3px;border-radius:6px;font-size:12px;line-height:16px} #pins.all .pin b,#pins.all .pin span{display:block;font:500 12px/16px var(--sans);font-variant-numeric:tabular-nums} #pins.all .pin b{color:var(--mute)} #pins.all .pin b:empty{display:none} #pins.all .pin.now b{color:inherit} #pins.all .pin button::before{display:none} #pins.all .pin button::after{width:8px;height:8px;margin-left:-4px;bottom:-3px}
+/* the whole map in a narrow window: dots in the colours of the list */
+#pins.dots .pin button{padding:0;width:14px;height:14px;border:2px solid var(--paper);border-radius:50%;background:var(--dot);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(34,30,20,.45)} #pins.dots .pin button::after,#pins.dots .pin b,#pins.dots .pin span{display:none} #pins.dots .pin button::before{content:"";position:absolute;inset:-6px} #pins.dots .pin.now button{background:var(--btn)}
+@media (hover:hover){#pins.dots .pin:hover span{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:4px 8px;border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(34,30,20,.18),0 4px 14px rgba(34,30,20,.24)}}
+/* he himself on the whole map: the white mark with the dark ring that the small map has for him */
+.whole .pin.you em{width:8px;height:8px;background:#fff;box-shadow:0 0 0 3px #1b1d24,0 0 0 4px rgba(255,255,255,.7)}
+.whole #minifold{display:none} .whole #tools{width:auto}
+@media (min-width:900px){.whole #hint{left:calc(var(--pw) + (100% - var(--pw) - 146px)/2);max-width:calc(100% - var(--pw) - 162px)}}
 .few .pin span{display:none} @media (hover:hover){.few .pin:hover span{display:block;font-size:12px;line-height:15px}} .few .pin button{padding:2px 5px 3px;border-top-width:3px;border-radius:7px} .few .pin b{color:var(--ink);font-size:11px} .few .pin.now b{color:inherit} .few .pin button::before{content:"";position:absolute;inset:-14px -8px}
 
 /* a wide window: the panel folds into its name (the fold button, or H), and the second Write to me is the one in the head */
@@ -249,7 +266,7 @@ body:has(#bigmap:not([hidden])) #hint{display:none}
 
 <main id="panel">
   <button id="grip" type="button" aria-label="Make the text taller or shorter" hidden></button>
-  <header id="head"><a class="me" href="#start">Sergey Keller</a><span id="here"></span><a class="mail" href="mailto:hello@sergeykeller.com">Write to me</a><button id="fold" class="js" type="button" aria-expanded="true" aria-label="Hide this panel" title="Hide this panel (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></header>
+  <header id="head"><a class="me" href="#start">Sergey Keller</a><span id="here"></span><!--email_off--><a class="mail" href="mailto:hello@sergeykeller.com">Write to me</a><!--/email_off--><button id="fold" class="js" type="button" aria-expanded="true" aria-label="Hide this panel" title="Hide this panel (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></header>
   <nav id="nav" aria-label="Milestones">
     <button id="all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>All milestones</span></button>
     <span id="count"></span>
@@ -258,14 +275,13 @@ body:has(#bigmap:not([hidden])) #hint{display:none}
   </nav>
   <div id="scroll" tabindex="-1">
     <section id="intro">
-      <p class="eyebrow"><b class="by">Sergey Keller</b>Senior growth product manager and <span class="nb">engineer · Warsaw</span></p>
+      <p class="eyebrow"><b class="by">Sergey Keller</b></p>
       <h1>I do growth for self&#8209;serve software, and I write the code for it.</h1>
       <p class="sub">I pull the funnel in SQL, ship the change behind a flag and read the experiment out myself. Each part was once my whole job: engineer, data scientist, growth team lead and growth PM at PandaDoc <span class="nb">(2016–2021)</span>, then Senior Growth PM at Apollo.io <span class="nb">(2021–2023)</span>.</p>
-      <p class="actions js"><button id="go" type="button" class="big">Start at 2006</button><a class="big quiet" href="mailto:hello@sergeykeller.com">Write to me</a></p>
-      <p class="proof"><a href="https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/">Juror, IE Venture Day Poland 2026</a><br><a href="https://www.growthmentor.com/mentors/sergey-keller">GrowthMentor, 4.88 from 6 reviews</a></p>
+      <p class="actions js"><button id="go" type="button" class="big">Start at 2006</button><!--email_off--><a class="big quiet" href="mailto:hello@sergeykeller.com">Write to me</a><!--/email_off--></p>
+      <nav class="pages" aria-label="Pages"><a href="https://sergeykeller.com/product-led-growth/">Product-led growth</a><a href="https://sergeykeller.com/work/">Work</a><a href="https://sergeykeller.com/speaking/">Talks</a><a href="https://sergeykeller.com/activity/">Activity</a><a href="https://sergeykeller.com/about/">About</a></nav>
       <h2 class="roadhead">The road, 2006 to today</h2>
       <ul class="key" aria-label="What the colours mean"><li data-tone="code">Engineering</li><li data-tone="data">Data</li><li data-tone="growth">Growth</li><li data-tone="product">Product</li><li data-tone="slate">Other</li></ul>
-      <p class="legend">Large dots are roles, on the paved road. Small dots are side things on the footpaths: studies, volunteering, my own products, a talk, a jury.</p>
       <ol id="road"></ol>
       <p class="fine js"><button class="asread text" type="button">Read this as a plain page</button></p>
       <p class="fine aswalk" hidden><button id="again" class="text" type="button">Walk the map instead</button></p>
@@ -289,16 +305,19 @@ body:has(#bigmap:not([hidden])) #hint{display:none}
       <article id="wargaming" data-kind="Job"><p class="when">2015–2016</p><h2>Wargaming.net</h2><p class="role">Software Engineer</p>
         <p>Backend engineer on the sign-in and registration service.</p></article>
       <article id="workshop" data-kind="Job"><p class="when">2016–2018</p><h2>PandaDoc</h2><p class="role">Software Engineer</p>
-        <p>Joined PandaDoc in 2016 as the first full-stack engineer on product development.</p></article>
+        <p>Joined PandaDoc in 2016 as the first full-stack engineer on product development.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#pandadoc">What I did at PandaDoc</a></p></article>
       <article id="deeplearning" data-kind="Courses"><p class="when">2017–2018</p><h2>Deep learning courses</h2><p class="role">Coursera and NVIDIA</p>
         <p>Applications of Deep Learning from NVIDIA (December 2017) and the Deep Learning Specialization on Coursera (March 2018).</p></article>
       <article id="observatory" data-kind="Job"><p class="when">2018–2019</p><h2>PandaDoc</h2><p class="role">Data Scientist</p>
-        <p>In January 2018 I moved from engineering to data science.</p></article>
+        <p>In January 2018 I moved from engineering to data science.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#pandadoc">What I did at PandaDoc</a></p></article>
       <article id="greenhouse" data-kind="Job"><p class="when">2019–2021</p><h2>PandaDoc</h2><p class="role">Growth Team Lead, then Growth Product Manager</p>
-        <p>On PandaDoc’s first growth team (2019–2021). Part of the team that launched Free eSign.</p></article>
+        <p>On PandaDoc’s first growth team (2019–2021). Part of the team that launched Free eSign.</p>
+        <p class="links"><a href="https://sergeykeller.com/product-led-growth/">How I work on product-led growth</a> <a href="https://sergeykeller.com/work/#pandadoc">What I did at PandaDoc</a></p></article>
       <article id="stage-talk" data-kind="Talk"><p class="when">27 February 2020</p><h2>Talk: working with customer churn</h2><p class="role">ProductTank Minsk</p>
         <p>In Russian. The page has my slides and a reading list.</p>
-        <p class="links"><a href="https://sergeykeller.com/churn/">Slides and reading list</a></p></article>
+        <p class="links"><a href="https://sergeykeller.com/churn/">Summary in English, slides and reading list</a></p></article>
       <article id="salto" data-kind="Advisor"><p class="when">2020–2021</p><h2>Salto Network</h2><p class="role">Growth Advisor</p>
         <p>Growth advisor in a network of founders.</p></article>
       <article id="mentor" data-kind="Volunteering"><p class="when">2020–2023</p><h2>GrowthMentor</h2><p class="role">Product &amp; Growth Mentor</p>
@@ -307,37 +326,41 @@ body:has(#bigmap:not([hidden])) #hint{display:none}
       <article id="reforge" data-kind="Courses"><p class="when">2020–2021</p><h2>Reforge programs</h2><p class="role">Three certificates</p>
         <p>Monetization + Pricing Deep Dive (October 2020), Experimentation &amp; Testing Deep Dive (December 2020) and Product Strategy (February 2021).</p></article>
       <article id="junction" data-kind="Job"><p class="when">April–November 2021</p><h2>PandaDoc</h2><p class="role">Lead Product Manager</p>
-        <p>The Core track: 3 PMs and 4 engineering teams.</p></article>
+        <p>The Core track: 3 PMs and 4 engineering teams.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#pandadoc">What I did at PandaDoc</a></p></article>
       <article id="launch" data-kind="Job"><p class="when">2021–2023</p><h2>Apollo.io</h2><p class="role">Senior Growth Product Manager</p>
-        <p>I worked on team invites, feature adoption and moving free users to paid plans.</p></article>
+        <p>I worked on team invites, feature adoption and moving free users to paid plans.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#apollo">What I did at Apollo.io</a></p></article>
       <article id="table" data-kind="Syndicate"><p class="when">2022–2023</p><h2>BADideas.fund angel syndicate</h2><p class="role">Syndicate investment committee</p>
-        <p>Joined the BADideas.fund angel syndicate in 2022 and sat on its syndicate investment committee in 2022–2023.</p></article>
+        <p>Joined the BADideas.fund angel syndicate in 2022 and sat on its syndicate investment committee in 2022–2023.</p>
+        <p class="links"><a href="https://sergeykeller.com/speaking/">My talk on how an angel syndicate’s committee evaluates startups</a></p></article>
       <article id="studio" data-kind="Team"><p class="when">2023</p><h2>gosu.team</h2><p class="role">Product &amp; Growth</p></article>
       <article id="bridge" data-kind="Product"><p class="when">October 2023</p><h2>Bridge</h2><p class="role">An earlier product</p>
         <p>Launched on Product Hunt in October 2023. Retired.</p></article>
       <article id="pibox" data-kind="Advisor"><p class="when">2024–2025</p><h2>Pibox</h2><p class="role">Growth Advisor</p>
         <p>Growth advisor.</p></article>
       <article id="gate" data-kind="Job"><p class="when">2025–2026</p><h2>Wallarm</h2><p class="role">Senior Product Manager</p>
-        <p>API Attack Surface Management and the open-source GoTestWAF.</p></article>
+        <p>API Attack Surface Management and the open-source GoTestWAF.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#wallarm">What I did at Wallarm</a></p></article>
       <article id="hall" data-kind="Jury"><p class="when">3 March 2026</p><h2>IE Venture Day Poland 2026</h2><p class="role">Juror, IE University</p>
-        <p class="links"><a href="https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/">The event page</a></p></article>
+        <p class="links"><a href="https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/">The event page</a> <a href="https://sergeykeller.com/speaking/">All talks and juries</a></p></article>
       <article id="app" data-kind="Product"><p class="when">August–November 2026</p><h2>A consumer app</h2>
         <p>A consumer app I built for web, iOS and Android (258 of 267 commits). The web app is live; the iOS build is not in the App Store.</p>
-        <p>Specified and built from 147 written tasks.</p></article>
+        <p>Specified and built from 147 written tasks.</p>
+        <p class="links"><a href="https://sergeykeller.com/work/#own">What I built on my own</a></p></article>
       <article id="yard" data-kind="My own work"><p class="when">2026</p><h2>VibePLG</h2><p class="role">Sole engineer</p>
         <p>A SaaS on Cloudflare Workers with an AI agent and 648 worker tests. In production, pre-launch.</p>
         <h3>18 December 2026: the audit</h3>
         <p>I audited the AI agent in my own product against a 15-item checklist. The agent failed. I reproduced one bypass as a failing test and shipped the first fixes the same day.</p>
-        <p class="links"><a href="https://vibeplg.com/">VibePLG’s site (pre-launch)</a></p></article>
+        <p class="links"><a href="https://vibeplg.com/">VibePLG’s site (pre-launch)</a> <a href="https://sergeykeller.com/work/agent-harness-audit/">The audit, finding by finding</a></p></article>
       <article id="kiosk" data-kind="My own work"><p class="when">2026</p><h2>Public code</h2>
         <p><b>MultiWhispr:</b> two-channel macOS meeting recorder in Swift.</p>
         <p><b>Secret Santa:</b> account-free organiser on Cloudflare Workers and D1.</p>
         <p class="links"><a href="https://github.com/izdi/multiwhispr">MultiWhispr on GitHub</a> <a href="https://github.com/izdi/secret-santa">Secret Santa on GitHub</a></p></article>
-      <article id="office" data-kind="Job"><p class="when">Now</p><h2>A software company</h2><p class="role">Full-time growth and product analytics</p>
-        <p>Pricing, activation, trial and paywall funnels, LTV, churn.</p>
-        <p class="aside">Not shown: the company’s name and its numbers. They are not mine to publish.</p></article>
+      <article id="office" data-kind="Job"><p class="when">Now</p><h2>A software company</h2><p class="role">Full-time product work</p>
+        <p>I love what I do, and which company it is matters less than the mission: helping businesses grow and helping people solve real-world problems.</p></article>
       <article id="mailbox" data-kind="End of the road"><h2>Write to me</h2>
-        <p class="actions"><a class="big" href="mailto:hello@sergeykeller.com">hello@sergeykeller.com</a></p>
+        <p class="actions"><!--email_off--><a class="big" href="mailto:hello@sergeykeller.com">hello@sergeykeller.com</a><!--/email_off--></p>
         <p class="links"><a href="https://www.linkedin.com/in/sergeykeller/">LinkedIn</a></p></article>
     </div>
     <button id="onward" type="button"><span class="lab"><small></small><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1477,7 +1500,7 @@ const R = W.render = {
   /* cam: {target: [x,y,z], zoom: texels per metre, ox, oy: where the target sits, in texels right of and above the middle of the canvas}
      env: from W.daylight(); o: {time, walked, far, hero, cut, snap} */
   draw(cam, env, o) {
-    const gl = this.gl, cv = this.canvas, S = this.S, st = this.stats, M = this.margin, Bd = W.bounds, Fd = W.field, G = W.ground || {}, water = G.water || 0; st.calls = st.tris = 0;
+    const gl = this.gl, cv = this.canvas, S = this.Sd = this.S, st = this.stats, M = this.margin, Bd = W.bounds, Fd = W.field, G = W.ground || {}, water = G.water || 0; st.calls = st.tris = 0;
     const tw = Math.ceil(cv.width / S) + 2 * M, th = Math.ceil(cv.height / S) + 2 * M; if (tw !== this.tw || th !== this.th) this.target(tw, th);
     const Z = cam.zoom, r = this.cr, u = this.cu, b = this.cb, t = cam.target, dot3 = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
     /* the middle of the canvas in texels of the endless grid; whole texels for the picture, the rest for the enlarging pass */
@@ -1579,9 +1602,9 @@ const R = W.render = {
     this.words = done; return n;
   },
   /* world point -> fraction of the canvas box (0..1 from the left, from the top); the third number is always in front */
-  project(x, y, z) { const r = this.cr, u = this.cu, Z = this.zoom, S = this.S, cv = this.canvas; return [.5 + (Z * (r[0] * x + r[1] * y + r[2] * z) - this.exact[0]) * S / cv.width, .5 - (Z * (u[0] * x + u[1] * y + u[2] * z) - this.exact[1]) * S / cv.height, 1]; },
+  project(x, y, z) { const r = this.cr, u = this.cu, Z = this.zoom, S = this.Sd || this.S, cv = this.canvas; return [.5 + (Z * (r[0] * x + r[1] * y + r[2] * z) - this.exact[0]) * S / cv.width, .5 - (Z * (u[0] * x + u[1] * y + u[2] * z) - this.exact[1]) * S / cv.height, 1]; },
   /* fraction of the canvas box -> ray {o, d}: all rays are parallel; each starts above everything that stands on the land */
-  ray(fx, fy) { const r = this.cr, u = this.cu, b = this.cb, Z = this.zoom, S = this.S, cv = this.canvas, top = W.bounds.y1 + this.tall, vx = (this.exact[0] + (fx - .5) * cv.width / S) / Z, vy = (this.exact[1] + (.5 - fy) * cv.height / S) / Z, p = [r[0] * vx + u[0] * vy, r[1] * vx + u[1] * vy, r[2] * vx + u[2] * vy], k = (top - p[1]) / b[1]; return { o: [p[0] + b[0] * k, top, p[2] + b[2] * k], d: [-b[0], -b[1], -b[2]] }; },
+  ray(fx, fy) { const r = this.cr, u = this.cu, b = this.cb, Z = this.zoom, S = this.Sd || this.S, cv = this.canvas, top = W.bounds.y1 + this.tall, vx = (this.exact[0] + (fx - .5) * cv.width / S) / Z, vy = (this.exact[1] + (.5 - fy) * cv.height / S) / Z, p = [r[0] * vx + u[0] * vy, r[1] * vx + u[1] * vy, r[2] * vx + u[2] * vy], k = (top - p[1]) / b[1]; return { o: [p[0] + b[0] * k, top, p[2] + b[2] * k], d: [-b[0], -b[1], -b[2]] }; },
   /* for checks: the small coloured picture as it is before enlarging: {w, h, data (rows from the bottom), snap} */
   read() { const gl = this.gl, a = new Uint8Array(this.tw * this.th * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbB); gl.readPixels(0, 0, this.tw, this.th, gl.RGBA, gl.UNSIGNED_BYTE, a); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { w: this.tw, h: this.th, data: a, snap: this.snap.slice(), frac: this.frac.slice() }; },
 };
@@ -1653,6 +1676,7 @@ const SLOT = 24, BAND = 48, PER = 6, ROAD_HW = 2.5, PATH_HW = .9;   // an experi
 const tkey = (tx, tz) => (tx + 32768) * 65536 + (tz + 32768), tun = k => [Math.floor(k / 65536) - 32768, k % 65536 - 32768];
 W.field = { x0: 0, z0: 0, w: 1, d: 1, cell: 1, nx: 1, nz: 1 };  // the renderer's two data textures stay empty: the ground is tile meshes
 W.bounds = { x0: -200, x1: 200, z0: -200, z1: 200, y0: -1.5, y1: 0 }; W.ground = { road: 0, path: 0, bed: 0, beach: 0, water: 0, paved: 0 }; W.mapPts = [];
+W.seen = new Set();                                             // ids of the milestones whose story has been open: what the maps count as visited
 W.rebound = (x, z) => { const B = W.bounds, cx = Math.round(x / 48) * 48, cz = Math.round(z / 48) * 48; B.x0 = cx - 240; B.x1 = cx + 240; B.z0 = cz - 240; B.z1 = cz + 240; };
 
 /* ---- the career road and the experiences on it ----
@@ -1696,7 +1720,7 @@ const lightTree = (g, kind, s, warm) => {
   return g.vary(0).sway(0).pop();
 };
 const TL = W.tiles = {
-  T, seed: 2015, revealed: new Set(), built: new Map(), born: new Map(), grows: [], cache: new Map(), ev: { reveal: [], build: [], drop: [] }, cap: 220, store: 'sk.tiles.v1', dirty: 0, made: 0, dropped: 0,
+  T, seed: 2015, revealed: new Set(), built: new Map(), born: new Map(), grows: [], cache: new Map(), ev: { reveal: [], build: [], drop: [] }, cap: 480, store: 'sk.tiles.v1', dirty: 0, made: 0, dropped: 0,
   key: tkey, unkey: tun,
   on(name, fn) { (this.ev[name] || (this.ev[name] = [])).push(fn); return this; },
   emit(name, ...a) { for (const f of this.ev[name] || []) f(...a); },
@@ -1705,12 +1729,26 @@ const TL = W.tiles = {
     { const s = W.exps.find(q => q.stream != null); W.stream = []; W.streamY = []; if (s) for (let z = -14; z <= 14; z += 2) { W.stream.push([s.x + s.stream, s.z + z]); W.streamY.push(.04); } }   // the brook under the footbridge: a line of points and its water level, as the place reads them
     /* the saved fog belongs to one list of experiences: inserting one moves the later blocks, so the save is keyed by their ids and kinds */
     { let h = 5381; for (const s of W.exps) for (const ch of s.id + ':' + s.kind + ',') h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; this.exKey = h; }
-    let fresh = false; try { fresh = /[?&]fresh=1/.test(location.search); if (fresh) localStorage.removeItem(this.store); else { const q = JSON.parse(localStorage.getItem(this.store) || 'null'); if (q && q.seed === this.seed && q.ex === this.exKey && Array.isArray(q.keys)) for (const k of q.keys) this.revealed.add(k); } } catch (e) { /* no storage here (file:, private window): the fog starts anew each time */ }
+    let fresh = false; try { fresh = /[?&]fresh=1/.test(location.search); if (fresh) localStorage.removeItem(this.store); else { const q = JSON.parse(localStorage.getItem(this.store) || 'null'); if (q && q.seed === this.seed && q.ex === this.exKey && Array.isArray(q.keys)) { for (const k of q.keys) this.revealed.add(k); for (const id of q.seen || []) W.seen.add(id); } } } catch (e) { /* no storage here (file:, private window): the fog starts anew each time */ }
     if (!this.bound) { this.bound = true; addEventListener('pagehide', () => this.leave()); document.addEventListener('visibilitychange', () => { if (document.hidden) this.leave(); }); }
     this.first = !this.revealed.size; const st = this.revealed.size; this.reveal(12, 12, 30); if (st) this.born.clear(); for (const k of this.born.keys()) this.born.set(k, -1);   // what is there at the start stands at once
   },
+  /* the road's own land: every yard, the road, the footpaths and the plaza, with a tile round them. It is known from the start, so the whole map can be shown;
+     the fog begins where it ends */
+  field() {
+    if (this.fld) return this.fld; const core = new Set([[0, 0], [1, 0], [0, 1], [1, 1]].map(q => tkey(q[0], q[1]))), out = new Set();
+    for (const s of W.exps) for (const q of s.yardTiles) core.add(tkey(q[0], q[1]));
+    for (let q = 0; q <= Road.len; q += 4) { const a = Road.at(q); core.add(tkey(Math.floor(a.x / T), Math.floor(a.z / T))); }
+    for (const k of core) { const [tx, tz] = tun(k); for (const [i, j] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) out.add(tkey(tx + i, tz + j)); }
+    return (this.fld = out);
+  },
+  /* grow: it rises from the plaza outwards in the first two seconds, so the first picture does not wait for it. Else it is simply there */
+  openField(grow) {
+    const now = W.clock || 0; for (const k of this.field()) if (!this.revealed.has(k)) { this.revealed.add(k); if (grow) this.born.set(k, now); const [tx, tz] = tun(k); Nav.lastK = -1; this.emit('reveal', tx, tz); }
+    if (grow) for (const k of this.revealed) { const [tx, tz] = tun(k), d = hyp(tx * T + 6 - 12, tz * T + 6 - 12); if (d > 30) this.born.set(k, now + .1 + d / 250 * 1.5 + hash2(tx, tz) * .12); }
+  },
   leave() { if (this.dirty) { this.dirty = 0; this.save(); } },
-  save() { try { localStorage.setItem(this.store, JSON.stringify({ seed: this.seed, ex: this.exKey, keys: [...this.revealed] })); } catch (e) { /* see init */ } },
+  save() { try { localStorage.setItem(this.store, JSON.stringify({ seed: this.seed, ex: this.exKey, keys: [...this.revealed], seen: [...W.seen] })); } catch (e) { /* see init */ } },
   isRevealed(tx, tz) { return this.revealed.has(tkey(tx, tz)); },
   at(x, z) { return this.gen(Math.floor(x / T), Math.floor(z / T)); },
   /* reveal every tile whose centre lies within r metres of (x, z). Those farther from `from` (default the same point) rise a little later. */
@@ -1836,7 +1874,7 @@ const TL = W.tiles = {
   },
   /* which revealed tiles the picture needs (2) or may keep (1): the view rectangle plus one tile, and a wider ring */
   view(v) {
-    const Z = v.zoom, r = R.cr, u = R.cu, t = v.target, tw = R.tw || 480, th = R.th || 300, ex = Z * (r[0] * t[0] + r[1] * t[1] + r[2] * t[2]) - (v.ox || 0), ey = Z * (u[0] * t[0] + u[1] * t[1] + u[2] * t[2]) - (v.oy || 0);
+    const Z = v.zoom, r = R.cr, u = R.cu, t = v.target, tw = R.canvas ? Math.ceil(R.canvas.width / R.S) + 8 : 480, th = R.canvas ? Math.ceil(R.canvas.height / R.S) + 8 : 300, ex = Z * (r[0] * t[0] + r[1] * t[1] + r[2] * t[2]) - (v.ox || 0), ey = Z * (u[0] * t[0] + u[1] * t[1] + u[2] * t[2]) - (v.oy || 0);
     const sig = Math.round(ex / 4) + ':' + Math.round(ey / 4) + ':' + Z + ':' + this.revealed.size + ':' + tw + ':' + th; if (sig === this.vsig && this.need) return this.need; this.vsig = sig;
     /* the ground point in the middle of the picture */
     const b = R.cb, s = -( (r[1] * ex + u[1] * ey) / Z ) / (b[1] || 1), gx = (r[0] * ex + u[0] * ey) / Z + b[0] * s, gz = (r[2] * ex + u[2] * ey) / Z + b[2] * s, rad = Math.ceil((hyp(tw / 2, th) / Z + 3 * T) / T), c0 = Math.floor(gx / T), c1 = Math.floor(gz / T), m = Z * T * 1.75, out = new Map();
@@ -1851,7 +1889,7 @@ const TL = W.tiles = {
   },
   tick(t, dt, v) {
     const H = W.hero; if (this.rx == null || hyp(H.x - this.rx, H.z - this.rz) > 1.5) { this.rx = H.x; this.rz = H.z; this.reveal(H.x, H.z, 30); }
-    this.stream(t, v, 4); this.animate(t); if (this.dirty && t > this.dirty) { this.dirty = 0; this.save(); }
+    this.stream(t, v, W.cam.mode === 'whole' ? 9 : 4); this.animate(t); if (this.dirty && t > this.dirty) { this.dirty = 0; this.save(); }
   },
 };
 
@@ -2359,26 +2397,26 @@ experiences: [
 {"id":"xim","kind":"job","tone":"code","year":"2015","sign":"XIM","dates":"2015","label":"Job","title":"XIM","role":"Software Engineer","story":["Backend developer on the prototype of a smart-home product built on the Z-Wave protocol."],"place":null,"note":[],"links":[]},
 {"id":"elm","kind":"side","tone":"code","year":"2015","sign":"Open source","place":"elm","yard":[12,9],"bare":true,"dates":"2015–2018","label":"My own work","title":"Open source","story":["elm-cheat-sheet (948 stars). django-slack-oauth (on PyPI since 2015)."],"links":[{"text":"elm-cheat-sheet on GitHub","href":"https://github.com/izdi/elm-cheat-sheet"},{"text":"django-slack-oauth on PyPI","href":"https://pypi.org/project/django-slack-oauth/"}],"listLine":"elm-cheat-sheet, django-slack-oauth","prompt":"Read the cards","note":[]},
 {"id":"wargaming","kind":"job","tone":"code","year":"2015","sign":"Wargaming.net","dates":"2015–2016","label":"Job","title":"Wargaming.net","role":"Software Engineer","story":["Backend engineer on the sign-in and registration service."],"place":null,"note":[],"links":[]},
-{"id":"workshop","kind":"job","tone":"code","year":"2016","sign":"PandaDoc","place":"workshop","yard":[15,11],"tool":"code","dates":"2016–2018","label":"Job","title":"PandaDoc","role":"Software Engineer","story":["Joined PandaDoc in 2016 as the first full-stack engineer on product development."],"note":[],"links":[]},
+{"id":"workshop","kind":"job","tone":"code","year":"2016","sign":"PandaDoc","place":"workshop","yard":[15,11],"tool":"code","dates":"2016–2018","label":"Job","title":"PandaDoc","role":"Software Engineer","story":["Joined PandaDoc in 2016 as the first full-stack engineer on product development."],"links":[{"text":"What I did at PandaDoc","href":"https://sergeykeller.com/work/#pandadoc"}],"note":[]},
 {"id":"deeplearning","kind":"side","tone":"data","look":"class","year":"2017","sign":"Deep learning","dates":"2017–2018","label":"Courses","title":"Deep learning courses","role":"Coursera and NVIDIA","story":["Applications of Deep Learning from NVIDIA (December 2017) and the Deep Learning Specialization on Coursera (March 2018)."],"place":null,"note":[],"links":[]},
-{"id":"observatory","kind":"job","tone":"data","year":"2018","sign":"PandaDoc","place":"observatory","yard":[15,11],"tool":"data","dates":"2018–2019","label":"Job","title":"PandaDoc","role":"Data Scientist","story":["In January 2018 I moved from engineering to data science."],"note":[],"links":[]},
-{"id":"greenhouse","kind":"job","tone":"growth","year":"2019","sign":"PandaDoc","place":"greenhouse","yard":[16,11],"tool":"growth","dates":"2019–2021","label":"Job","title":"PandaDoc","role":"Growth Team Lead, then Growth Product Manager","story":["On PandaDoc’s first growth team (2019–2021). Part of the team that launched Free eSign."],"note":[],"links":[]},
-{"id":"stage","kind":"side","tone":"growth","year":"2020","sign":"Talk","place":"stage","yard":[14,10],"dates":"27 February 2020","label":"Talk","title":"Talk: working with customer churn","role":"ProductTank Minsk","story":["In Russian. The page has my slides and a reading list."],"links":[{"text":"Slides and reading list","href":"https://sergeykeller.com/churn/"}],"prompt":"Take a seat","note":[]},
+{"id":"observatory","kind":"job","tone":"data","year":"2018","sign":"PandaDoc","place":"observatory","yard":[15,11],"tool":"data","dates":"2018–2019","label":"Job","title":"PandaDoc","role":"Data Scientist","story":["In January 2018 I moved from engineering to data science."],"links":[{"text":"What I did at PandaDoc","href":"https://sergeykeller.com/work/#pandadoc"}],"note":[]},
+{"id":"greenhouse","kind":"job","tone":"growth","year":"2019","sign":"PandaDoc","place":"greenhouse","yard":[16,11],"tool":"growth","dates":"2019–2021","label":"Job","title":"PandaDoc","role":"Growth Team Lead, then Growth Product Manager","story":["On PandaDoc’s first growth team (2019–2021). Part of the team that launched Free eSign."],"links":[{"text":"How I work on product-led growth","href":"https://sergeykeller.com/product-led-growth/"},{"text":"What I did at PandaDoc","href":"https://sergeykeller.com/work/#pandadoc"}],"note":[]},
+{"id":"stage","kind":"side","tone":"growth","year":"2020","sign":"Talk","place":"stage","yard":[14,10],"dates":"27 February 2020","label":"Talk","title":"Talk: working with customer churn","role":"ProductTank Minsk","story":["In Russian. The page has my slides and a reading list."],"links":[{"text":"Summary in English, slides and reading list","href":"https://sergeykeller.com/churn/"}],"prompt":"Take a seat","note":[]},
 {"id":"salto","kind":"job","tone":"growth","year":"2020","sign":"Salto Network","dates":"2020–2021","label":"Advisor","title":"Salto Network","role":"Growth Advisor","story":["Growth advisor in a network of founders."],"place":null,"note":[],"links":[]},
 {"id":"mentor","kind":"side","tone":"growth","look":"class","year":"2020","sign":"GrowthMentor","dates":"2020–2023","label":"Volunteering","title":"GrowthMentor","role":"Product & Growth Mentor","story":["Mentoring on product and growth, for free."],"links":[{"text":"My GrowthMentor profile","href":"https://www.growthmentor.com/mentors/sergey-keller"}],"place":null,"note":[]},
 {"id":"reforge","kind":"side","tone":"growth","look":"class","year":"2020","sign":"Reforge","dates":"2020–2021","label":"Courses","title":"Reforge programs","role":"Three certificates","story":["Monetization + Pricing Deep Dive (October 2020), Experimentation & Testing Deep Dive (December 2020) and Product Strategy (February 2021)."],"place":null,"note":[],"links":[]},
-{"id":"junction","kind":"job","tone":"product","year":"2021","sign":"PandaDoc","place":"junction","yard":[18,11],"tool":"product","dates":"April–November 2021","label":"Job","title":"PandaDoc","role":"Lead Product Manager","story":["The Core track: 3 PMs and 4 engineering teams."],"prompt":"Onto the platform","note":[],"links":[]},
-{"id":"launch","kind":"job","tone":"growth","year":"2021","sign":"Apollo.io","place":"launch","yard":[15,11],"dates":"2021–2023","label":"Job","title":"Apollo.io","role":"Senior Growth Product Manager","story":["I worked on team invites, feature adoption and moving free users to paid plans."],"prompt":"Watch the launch","note":[],"links":[]},
-{"id":"table","kind":"side","tone":"slate","year":"2022","sign":"Syndicate","place":"table","yard":[12,10],"dates":"2022–2023","label":"Syndicate","title":"BADideas.fund angel syndicate","role":"Syndicate investment committee","story":["Joined the BADideas.fund angel syndicate in 2022 and sat on its syndicate investment committee in 2022–2023."],"prompt":"Take a chair","note":[],"links":[]},
+{"id":"junction","kind":"job","tone":"product","year":"2021","sign":"PandaDoc","place":"junction","yard":[18,11],"tool":"product","dates":"April–November 2021","label":"Job","title":"PandaDoc","role":"Lead Product Manager","story":["The Core track: 3 PMs and 4 engineering teams."],"links":[{"text":"What I did at PandaDoc","href":"https://sergeykeller.com/work/#pandadoc"}],"prompt":"Onto the platform","note":[]},
+{"id":"launch","kind":"job","tone":"growth","year":"2021","sign":"Apollo.io","place":"launch","yard":[15,11],"dates":"2021–2023","label":"Job","title":"Apollo.io","role":"Senior Growth Product Manager","story":["I worked on team invites, feature adoption and moving free users to paid plans."],"links":[{"text":"What I did at Apollo.io","href":"https://sergeykeller.com/work/#apollo"}],"prompt":"Watch the launch","note":[]},
+{"id":"table","kind":"side","tone":"slate","year":"2022","sign":"Syndicate","place":"table","yard":[12,10],"dates":"2022–2023","label":"Syndicate","title":"BADideas.fund angel syndicate","role":"Syndicate investment committee","story":["Joined the BADideas.fund angel syndicate in 2022 and sat on its syndicate investment committee in 2022–2023."],"links":[{"text":"My talk on how an angel syndicate’s committee evaluates startups","href":"https://sergeykeller.com/speaking/"}],"prompt":"Take a chair","note":[]},
 {"id":"studio","kind":"job","tone":"product","year":"2023","sign":"gosu.team","place":"studio","yard":[12,10],"dates":"2023","label":"Team","title":"gosu.team","role":"Product & Growth","story":[],"note":[],"links":[]},
 {"id":"bridge","kind":"side","tone":"product","year":"2023","sign":"Bridge","place":"bridge","yard":[9,8],"bare":true,"stream":-5,"dates":"October 2023","label":"Product","title":"Bridge","role":"An earlier product","story":["Launched on Product Hunt in October 2023. Retired."],"prompt":"Onto the bridge","note":[],"links":[]},
 {"id":"pibox","kind":"job","tone":"growth","year":"2024","sign":"Pibox","dates":"2024–2025","label":"Advisor","title":"Pibox","role":"Growth Advisor","story":["Growth advisor."],"place":null,"note":[],"links":[]},
-{"id":"gate","kind":"job","tone":"product","year":"2025","sign":"Wallarm","place":"gate","yard":[18,11],"dates":"2025–2026","label":"Job","title":"Wallarm","role":"Senior Product Manager","story":["API Attack Surface Management and the open-source GoTestWAF."],"prompt":"To the gate","note":[],"links":[]},
-{"id":"hall","kind":"side","tone":"slate","year":"2026","sign":"IE Venture Day","place":"hall","yard":[14,11],"dates":"3 March 2026","label":"Jury","title":"IE Venture Day Poland 2026","role":"Juror, IE University","links":[{"text":"The event page","href":"https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/"}],"story":[],"note":[]},
-{"id":"app","kind":"side","tone":"code","year":"2026","sign":"A consumer app","place":"app","yard":[16,11],"dates":"August–November 2026","label":"Product","title":"A consumer app","story":["A consumer app I built for web, iOS and Android (258 of 267 commits). The web app is live; the iOS build is not in the App Store.","Specified and built from 147 written tasks."],"listLine":"Web, iOS and Android","prompt":"Look closer","note":[],"links":[]},
-{"id":"yard","kind":"side","tone":"code","year":"2026","sign":"VibePLG","place":"yard","yard":[16,11],"dates":"2026","label":"My own work","title":"VibePLG","role":"Sole engineer","story":["A SaaS on Cloudflare Workers with an AI agent and 648 worker tests. In production, pre-launch.","## 18 December 2026: the audit","I audited the AI agent in my own product against a 15-item checklist. The agent failed. I reproduced one bypass as a failing test and shipped the first fixes the same day."],"links":[{"text":"VibePLG’s site (pre-launch)","href":"https://vibeplg.com/"}],"prompt":"Into the yard","note":[]},
+{"id":"gate","kind":"job","tone":"product","year":"2025","sign":"Wallarm","place":"gate","yard":[18,11],"dates":"2025–2026","label":"Job","title":"Wallarm","role":"Senior Product Manager","story":["API Attack Surface Management and the open-source GoTestWAF."],"links":[{"text":"What I did at Wallarm","href":"https://sergeykeller.com/work/#wallarm"}],"prompt":"To the gate","note":[]},
+{"id":"hall","kind":"side","tone":"slate","year":"2026","sign":"IE Venture Day","place":"hall","yard":[14,11],"dates":"3 March 2026","label":"Jury","title":"IE Venture Day Poland 2026","role":"Juror, IE University","links":[{"text":"The event page","href":"https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/"},{"text":"All talks and juries","href":"https://sergeykeller.com/speaking/"}],"story":[],"note":[]},
+{"id":"app","kind":"side","tone":"code","year":"2026","sign":"A consumer app","place":"app","yard":[16,11],"dates":"August–November 2026","label":"Product","title":"A consumer app","story":["A consumer app I built for web, iOS and Android (258 of 267 commits). The web app is live; the iOS build is not in the App Store.","Specified and built from 147 written tasks."],"links":[{"text":"What I built on my own","href":"https://sergeykeller.com/work/#own"}],"listLine":"Web, iOS and Android","prompt":"Look closer","note":[]},
+{"id":"yard","kind":"side","tone":"code","year":"2026","sign":"VibePLG","place":"yard","yard":[16,11],"dates":"2026","label":"My own work","title":"VibePLG","role":"Sole engineer","story":["A SaaS on Cloudflare Workers with an AI agent and 648 worker tests. In production, pre-launch.","## 18 December 2026: the audit","I audited the AI agent in my own product against a 15-item checklist. The agent failed. I reproduced one bypass as a failing test and shipped the first fixes the same day."],"links":[{"text":"VibePLG’s site (pre-launch)","href":"https://vibeplg.com/"},{"text":"The audit, finding by finding","href":"https://sergeykeller.com/work/agent-harness-audit/"}],"prompt":"Into the yard","note":[]},
 {"id":"kiosk","kind":"side","tone":"code","year":"2026","sign":"Public code","place":"kiosk","yard":[10,8],"dates":"2026","label":"My own work","title":"Public code","story":["**MultiWhispr:** two-channel macOS meeting recorder in Swift.","**Secret Santa:** account-free organiser on Cloudflare Workers and D1."],"links":[{"text":"MultiWhispr on GitHub","href":"https://github.com/izdi/multiwhispr"},{"text":"Secret Santa on GitHub","href":"https://github.com/izdi/secret-santa"}],"listLine":"MultiWhispr, Secret Santa","prompt":"To the counter","note":[]},
-{"id":"office","kind":"job","tone":"growth","year":"Now","sign":"A software company","place":"office","yard":[15,11],"dates":"Now","label":"Job","title":"A software company","role":"Full-time growth and product analytics","story":["Pricing, activation, trial and paywall funnels, LTV, churn."],"note":["Not shown: the company’s name and its numbers. They are not mine to publish."],"links":[]},
+{"id":"office","kind":"job","tone":"growth","year":"Now","sign":"A software company","place":"office","yard":[15,11],"dates":"Now","label":"Job","title":"A software company","role":"Full-time product work","story":["I love what I do, and which company it is matters less than the mission: helping businesses grow and helping people solve real-world problems."],"note":[],"links":[]},
 {"id":"mailbox","kind":"end","tone":"slate","year":"","sign":"Write to me","place":"mailbox","yard":[9,8],"bare":true,"label":"End of the road","title":"Write to me","button":{"text":"hello@sergeykeller.com","href":"mailto:hello@sergeykeller.com"},"links":[{"text":"LinkedIn","href":"https://www.linkedin.com/in/sergeykeller/"}],"prompt":"Write to me","story":[],"note":[]}
 ],
 interactions: [
@@ -3506,7 +3544,7 @@ W.places.observatory = {
   },
 };
 
-/* Now: growth and product analytics for a software company. A pleasant two-storey office in evening light. The glass front sinks
+/* Now: full-time product work for a software company. A pleasant two-storey office in evening light. The glass front sinks
    into the ground, the upper storey tips back like a lid, and one looks into an ordinary working day. */
 W.places.office = {
   stand: [.3, .5, Math.PI], view: { yaw: .27, pitch: .58, dist: 17.5, at: [.1, 1.5, -.9] },
@@ -3518,11 +3556,11 @@ W.places.office = {
     for (const q of [-1, 1]) { g.push().at(q * (w / 2 - th / 2), 0, zc, q * H); K.wall(g, 0, y, 0, d, h, th, side, { c: cream }); for (const k of side) K.window(g, k.x, y + k.y, 0, k.w, k.h, { d: th + .1, f: C.iron }); g.pop(); g.box(q * (w / 2 - .3), y, z1 - th / 2, .6, h, th, { c: cream }); }
     g.box(0, .25, z0 + .27, w - .5, .12, .05, { c: tone(C.woodL, -.2) });
 
-    /* ---- the wall screen: a funnel on the left, a line on the right ---- */
+    /* ---- the wall screen: a funnel on the left, a line on the right. No words in this room: he wants his present work kept abstract (31 December 2026) ---- */
     const sx = -.75, sy = 1.98, sw = 5.7, sh = 2.1, sz = z0 + .32; p.scr = { x: sx, y: sy, z: sz };
     K.screen(g, sx, sy, sz, sw, sh, 'of-wall', (c, W_, H_) => {
       const u = H_ / 210, box = (x, y, w, h, k) => { c.fillStyle = k; c.beginPath(); c.roundRect(x * u, y * u, w * u, h * u, 7 * u); c.fill(); }; c.fillStyle = panel; c.fillRect(0, 0, W_, H_);
-      box(12, 12, 262, 186, card); box(286, 12, 272, 186, card); c.fillStyle = '#ffffff'; c.font = `700 ${23 * u}px system-ui, sans-serif`; c.textBaseline = 'middle'; c.fillText('Trial', 28 * u, 35 * u); c.fillText('Activation', 302 * u, 35 * u);
+      box(12, 12, 262, 186, card); box(286, 12, 272, 186, card);
       for (const [x, k] of [[250, '#ffb84d'], [234, '#5d6b86'], [534, '#7fd6c8'], [518, '#5d6b86']]) { c.fillStyle = k; c.beginPath(); c.arc(x * u, 35 * u, 5 * u, 0, 7); c.fill(); }
       /* ups and downs without a trend: no result is hinted at */ const P = [[302, 128], [330, 112], [358, 134], [386, 106], [414, 126], [442, 100], [470, 124], [498, 110], [526, 130], [542, 118]]; c.fillStyle = 'rgba(127,214,200,.20)'; c.beginPath(); c.moveTo(302 * u, 184 * u); for (const q of P) c.lineTo(q[0] * u, q[1] * u); c.lineTo(542 * u, 184 * u); c.fill();
       c.strokeStyle = '#7fd6c8'; c.lineWidth = 6 * u; c.lineJoin = c.lineCap = 'round'; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0] * u, q[1] * u) : c.moveTo(q[0] * u, q[1] * u)); c.stroke();
@@ -3532,8 +3570,8 @@ W.places.office = {
     { const [x, yy] = at(552, 122); p.cover = p.part(sx + x, sy + yy, fz - .005, g => g.glow(1).box(-1.29, -.65, 0, 2.58, 1.3, .012, { c: card }).glow(0)); }
     p.tip = p.part(0, 0, fz + .02, g => g.glow(1).ball(0, 0, 0, .065, { d: 1, c: '#d9fff7' }).glow(0));
 
-    /* ---- pricing board: three cards of different heights ---- */
-    const bx = 4.05, bz = z0 + .28; g.box(bx, 1.16, bz, 2.7, 1.98, .08, { c: C.woodD, b: .02 }); g.box(bx, 1.22, bz + .03, 2.58, 1.86, .06, { c: C.paper }); g.text('Pricing', bx, 2.83, bz + .064, .36, { c: C.ink, bg: C.paper, pad: .05, weight: 750 }); g.box(bx, 1.27, bz + .07, 2.4, .05, .1, { c: C.wood });
+    /* ---- a board: three cards of different heights ---- */
+    const bx = 4.05, bz = z0 + .28; g.box(bx, 1.16, bz, 2.7, 1.64, .08, { c: C.woodD, b: .02 }); g.box(bx, 1.22, bz + .03, 2.58, 1.52, .06, { c: C.paper }); g.box(bx, 1.27, bz + .07, 2.4, .05, .1, { c: C.wood });
     p.cards = [[-.78, .74, '#e2d3b4'], [0, 1.0, tone(amber, .12)], [.78, 1.24, '#aebccd']].map(([x, q, k], i) => p.part(bx + x, 1.32, bz + .1, g => {
       g.box(0, 0, 0, .66, q, .05, { c: k, b: .02 }); const ink = i === 1 ? '#ffffff' : C.iron; g.box(-.1, q - .17, .02, .32, .08, .02, { c: ink }); for (let n = 0; n < 2 + i; n++) g.box(-.03, q - .31 - n * .13, .02, .46, .045, .02, { c: i === 1 ? '#fff1d6' : tone(k, -.28) }); g.box(0, .08, .02, .5, .14, .025, { c: i === 1 ? C.ink : tone(k, -.45) });
     }));
@@ -4151,7 +4189,7 @@ W.ambient = {
 };
 W.hooks.built.push(() => W.ambient.start());
 
-/* ---- the walker: keys, clicks, guided walks, and the four tools that end up in the backpack ------ */
+/* ---- the walker: keys, clicks, guided walks, and the four tools of the backpack (he wears none for now, so nothing calls Hero.give) ------ */
 const TOOLS = W.TOOLS = ['code', 'data', 'growth', 'product'];
 /* each tool, drawn round its own middle, about .3 m tall */
 W.toolModel = (g, id) => {
@@ -4163,7 +4201,7 @@ W.toolModel = (g, id) => {
 };
 const Hero = W.hero = {
   x: 0, y: 0, z: 0, ry: 0, v: 0, vx: 0, vz: 0, route: null, along: 0, cruise: 4.6, keys: { x: 0, z: 0, run: false }, s: 0, maxS: 0, near: null, inside: null, tools: {}, fly: [], moved: 0, day: 0,
-  look: { skin: '#f0c8a4', hair: '#b17d4d', bald: true, moustache: true, shirt: '#f0b9ba', collar: '#fbd9d6', pants: '#34405a', pack: '#c9962f', shoes: '#4a3a34', seed: 1 },
+  look: { skin: '#f0c8a4', hair: '#b17d4d', bald: true, moustache: true, shirt: '#f0b9ba', collar: '#fbd9d6', pants: '#34405a', shoes: '#4a3a34', seed: 1 },   // no backpack for now (his wish, 31 December 2026); pack: '#c9962f' brings it back
   init() {
     const f = this.fig = new Figure(this.look), g = f.g; TOOLS.forEach((id, i) => { g.bone(12 + i); W.toolModel(g, id); }); g.bone(0);
     f.mesh = R.addDynamic(g, f.bones, { wr: 6, wc: [0, 0, 0], person: true }); this.seat = [[-.235, .02, -.13, 0, Math.PI / 2, 0], [.245, -.02, -.12, 0, -Math.PI / 2, 0], [-.09, .40, -.13, 0, .3, .1], [.12, .42, -.12, 0, -.25, -.12]].map(a => new Mat().t(a[0], a[1], a[2]).ry(a[4]).rz(a[5]).s(a[1] > .3 ? 1.05 : .9)); this.tmp = new Mat(); this.hid = new Float32Array(16);
@@ -4359,7 +4397,7 @@ Hero.go = function (x, z, o = {}) {
 };
 
 Cam.mode = 'walk'; Cam.walkZoom = () => 12; Cam.farZoom = 4;
-Cam.goal = function () {
+Cam.goal1 = function () {
   const H = W.hero, B = this.box(), wz = this.walkZoom(B);
   if (this.mode === 'far') return { x: H.x, y: H.y + 1, z: H.z, zoom: this.farZoom, ox: B.ox, oy: B.oy };
   if (this.mode === 'place' && this.stop && this.stop.place) {            // close enough that the middle of the place and the walker fill the free part
@@ -4369,7 +4407,53 @@ Cam.goal = function () {
   const sp = clamp(H.v / 5); return { x: H.x + Math.sin(H.ry) * 1.6 * sp, y: H.y + 1, z: H.z + Math.cos(H.ry) * 1.6 * sp, zoom: wz, ox: B.ox, oy: B.oy };
 };
 /* a drag: dx, dy in CSS pixels. The land has no edge; the picture may be pushed 160 m from the walker. */
-Cam.drag = function (dx, dy) { const c = this.cur; if (!c) return; const z = c.zoom * (W.px || 3), p = this.pan; this.idle = 0; p[0] = clamp(p[0] - dx / z, -160, 160); p[1] = clamp(p[1] + dy / z, -160, 160); };
+Cam.drag = function (dx, dy) { const c = this.cur; if (!c || this.mode === 'whole') return; const z = c.zoom * (W.px || 3), p = this.pan; this.idle = 0; p[0] = clamp(p[0] - dx / z, -160, 160); p[1] = clamp(p[1] + dy / z, -160, 160); };
+
+/* ---- the whole map: the view the page opens in ----
+   All of the road's land (TL.field) fits the free part of the window. In the walking views a texel is W.PX CSS pixels; at that size a map this large would be
+   mush, so this view has smaller texels: as many screen pixels each as leave about Cam.fine texels a metre. W.S0 is the texel of the other views in screen
+   pixels, Cam.cur.S the one in use; Cam.tick hands it to the renderer. */
+Cam.fine = 2.8;
+Cam.fieldSpan = function () {
+  const F = TL.field(); if (this.fs && this.fs.of === F) return this.fs.b; const r = R.cr, u = R.cu, b = [1e9, -1e9, 1e9, -1e9];
+  for (const k of F) { const [tx, tz] = tun(k); for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const x = (tx + i) * T, z = (tz + j) * T, a = r[0] * x + r[2] * z, c = u[0] * x + u[2] * z; if (a < b[0]) b[0] = a; if (a > b[1]) b[1] = a; if (c < b[2]) b[2] = c; if (c > b[3]) b[3] = c; } }
+  this.fs = { of: F, b }; return b;
+};
+Cam.whole = function () {
+  const f = this.free, d = devicePixelRatio || 1, b = this.fieldSpan(), wide = f.r - f.l >= 700, side = wide ? 20 : 10, top = wide ? 76 : 12, low = wide ? 24 : 12;   // on a wide window the hint and the topmost name tags need the room above
+  const w = Math.max(60, f.r - f.l - 2 * side), h = Math.max(40, f.b - f.t - top - low), css = Math.min(w / (b[1] - b[0]), h / (b[3] - b[2]), this.farZoom * W.S0 / d), S = clamp(Math.round(css * d / this.fine), 1, W.S0), zoom = Math.max(.25, Math.floor(css * d / S * 32) / 32), px = S / d;
+  const a = (b[0] + b[1]) / 2, c = (b[2] + b[3]) / 2, r = R.cr, u = R.cu, n = R.cb, q = -(r[1] * a + u[1] * c) / n[1];   // the point of the ground in the middle of the land
+  return { x: r[0] * a + u[0] * c + n[0] * q, y: 0, z: r[2] * a + u[2] * c + n[2] * q, zoom, S, ox: ((f.l + f.r) / 2 - f.w / 2) / px, oy: -((f.t + top + f.b - low) / 2 - f.h / 2) / px };
+};
+Cam.box = function (px = W.S0 / (devicePixelRatio || 1)) { const f = this.free; return { w: (f.r - f.l) / px, h: (f.b - f.t) / px, ox: ((f.l + f.r) / 2 - f.w / 2) / px, oy: -((f.t + f.b) / 2 - f.h / 2) / px }; };
+Cam.goal = function () { if (this.mode === 'whole') return this.whole(); const g = this.goal1(); g.S = W.S0; return g; };
+/* the rungs between two views, each [texels a metre, screen pixels a texel]; the last one is the goal */
+Cam.steps2 = function (a, g) {
+  if (a.S === g.S) return this.rungs(a.zoom, g.zoom).map(z => [z, g.S]); const ca = a.zoom * a.S, cg = g.zoom * g.S, n = clamp(Math.round(Math.abs(Math.log2(cg / ca)) * 1.7), 2, 6), out = [];
+  for (let i = 1; i < n; i++) { const k = i / n, S = Math.round(a.S * Math.pow(g.S / a.S, k)); out.push([Math.round(ca * Math.pow(cg / ca, k) / S * 8) / 8, S]); } out.push([g.zoom, g.S]); return out;
+};
+Cam.tick = function (dt) {
+  this.idle += dt; const g = this.goal(), H = W.hero, p = this.pan, r = R.cr, u = R.cu; if (!this.cur) this.cur = { ...g }; const c = this.cur;
+  /* the walker moves again: the picture comes back to him */
+  if (!this.held && (p[0] || p[1]) && (H.route || H.keys.x || H.keys.z || H.v > .5)) { if (this.calm) p[0] = p[1] = 0; else { const lim = .6 / c.zoom; for (const i of [0, 1]) { p[i] = damp(p[i], 0, 6, dt); if (Math.abs(p[i]) < lim) p[i] = 0; } } }
+  if (this.k < 1) {
+    const a = this.from; let L = this.ladder; if (!L || L[L.length - 1][0] !== g.zoom || L[L.length - 1][1] !== g.S) { L = this.ladder = a.zoom === g.zoom && a.S === g.S ? [[g.zoom, g.S]] : this.steps2(a, g); this.T = Math.max(.42, L.length * this.beat); }
+    this.k = Math.min(1, this.k + dt / this.T); const q = this.k, n = L.length, za = a.zoom * a.S, zg = g.zoom * g.S;
+    /* going closer the camera travels first and then steps in; going away it steps out first: so the ground never races past */
+    const pk = zg > za * 1.5 ? clamp(q / .6) : zg < za / 1.5 ? clamp((q - .4) / .6) : q, e = pk < .5 ? 4 * pk * pk * pk : 1 - Math.pow(-2 * pk + 2, 3) / 2; [c.zoom, c.S] = q >= 1 ? [g.zoom, g.S] : L[Math.min(n - 1, Math.floor(q * n))];
+    for (const k of ['x', 'y', 'z']) c[k] = lerp(a[k], g[k], e); for (const k of ['ox', 'oy']) c[k] = lerp(a[k] * a.S, g[k] * g.S, e) / c.S;
+  }
+  else if (this.calm || c.S !== g.S) Object.assign(c, g);
+  else { const kp = this.mode === 'walk' ? 7 : 5; for (const k of ['x', 'y', 'z']) c[k] = damp(c[k], g[k], kp, dt); c.ox = damp(c.ox, g.ox, 6, dt); c.oy = damp(c.oy, g.oy, 6, dt); c.zoom = g.zoom; if (Math.abs(c.ox - g.ox) < .02) c.ox = g.ox; if (Math.abs(c.oy - g.oy) < .02) c.oy = g.oy; }
+  R.S = c.S; W.px = c.S / (devicePixelRatio || 1); this.high = smooth(6.5, 3.2, c.zoom * c.S / W.S0);
+  return { target: [c.x + r[0] * p[0] + u[0] * p[1], c.y + r[1] * p[0] + u[1] * p[1], c.z + r[2] * p[0] + u[2] * p[1]], zoom: c.zoom, ox: c.ox, oy: c.oy };
+};
+/* the view that has just been set comes in at a point: the ground q that lay under the pointer (x, y in CSS pixels) stays there */
+Cam.about = function (q, x, y) {
+  const g = this.goal(), f = this.free, px = g.S / (devicePixelRatio || 1), r = R.cr, u = R.cu, p = this.pan, a = this.from, dot = (v, w) => v[0] * w.x + v[1] * (w.y || 0) + v[2] * w.z;
+  p[0] = clamp(dot(r, q) - ((x - f.w / 2) / px - g.ox) / g.zoom - dot(r, g), -300, 300); p[1] = clamp(dot(u, q) - ((f.h / 2 - y) / px - g.oy) / g.zoom - dot(u, g), -300, 300);
+  if (this.k < 1 && a) { a.x -= r[0] * p[0] + u[0] * p[1]; a.y -= r[1] * p[0] + u[1] * p[1]; a.z -= r[2] * p[0] + u[2] * p[1]; }
+};
 
 /* where a ray from the screen meets the ground (y = 0), or which standing place it meets first */
 W.pick = (fx, fy) => {
@@ -4782,7 +4866,7 @@ const UI = W.ui = {
       m.pin = el('div', { class: 'pin', style: dot }, el('button', { type: 'button', 'aria-label': 'Go to ' + name, on: go }, el('b'), el('span', {}, m.short))); pins.append(m.pin);
     });
     this.you = el('div', { class: 'pin you' }, el('em')); pins.append(this.you);
-    const on = (s, f) => $(s).addEventListener('click', f); on('#go', () => W.begin()); on('#next', () => W.step(1)); on('#prev', () => W.step(-1)); on('#onward', () => W.step(1)); on('#all', () => this.home(true)); on('#mapbtn', () => W.map()); on('#enter', () => W.enter()); on('#fold', () => this.fold()); on('#minifold', () => this.foldMap()); on('#head .me', e => { e.preventDefault(); this.fold(false); this.home(); });
+    const on = (s, f) => $(s).addEventListener('click', f); on('#go', () => W.begin()); on('#next', () => W.step(1)); on('#prev', () => W.step(-1)); on('#onward', () => W.step(1)); on('#all', () => { this.home(true); W.whole(); }); on('#mapbtn', () => W.map()); on('#enter', () => W.enter()); on('#fold', () => this.fold()); on('#minifold', () => this.foldMap()); on('#head .me', e => { e.preventDefault(); this.fold(false); this.home(); W.whole(); });
     if (this.prefs.fold) this.fold(true, false); if (this.prefs.map) this.foldMap(true, false);
     this.grip(); this.sizer(); this.layout(); addEventListener('resize', () => { this.held = false; this.layout(); this.fitSheet(); }); this.mark();
   },
@@ -4824,7 +4908,7 @@ const UI = W.ui = {
     if (!n) { const pw = parseFloat(getComputedStyle(root).getPropertyValue('--pw')) || 0; f.l = pw + 4; f.t = 24; f.b = h; $('#size').setAttribute('aria-valuenow', Math.max(0, Math.round(pw - 16))); $('#size').setAttribute('aria-valuemax', Math.round(Math.max(336, Math.min(656, w * .5)) - 16)); }   // folded, --pw is 0 (src/page.css)
     else if (land) { f.l = w * .44; f.t = 44; f.b = h; }
     else { f.l = 0; f.t = 46; f.b = Math.max(h * .2, h - (this.sheet == null ? h * .46 : this.sheet)); }
-    this.narrow = f.r - f.l < 700; this.setFew(this.narrow || this.far);
+    this.narrow = f.r - f.l < 700; this.setFew(this.all ? !this.dots : this.narrow);
     if (this.size) this.size($('#world'));
   },
   home(list) {
@@ -4834,7 +4918,7 @@ const UI = W.ui = {
   },
   story(id, say = true) {
     const m = this.list.find(q => q.id === id); if (!m || (this.cur === id && this.view === 'stop')) return; const was = this.view === 'stop', inList = (a => !!a && $('#road').contains(a) && a.matches(':focus-visible'))(document.activeElement);   // a row chosen with the keyboard: the focus then goes to the row above the story
-    this.cur = id; this.view = 'stop'; document.documentElement.dataset.view = 'stop'; for (const q of this.list) q.art.classList.toggle('on', q === m);
+    this.cur = id; this.view = 'stop'; if (!W.seen.has(id)) { W.seen.add(id); W.tiles.dirty = W.tiles.dirty || (W.clock || 0) + 1; if (W.minimap) W.minimap.sig = ''; } document.documentElement.dataset.view = 'stop'; for (const q of this.list) q.art.classList.toggle('on', q === m);
     $('#scroll').scrollTop = 0; if (this.sheet > innerHeight * .6) this.held = false; if (!(was && this.phone && this.sheet > innerHeight * .2)) this.fitSheet(); this.setHash(m.art.id); this.mark(); if (inList) $('#all').focus({ preventScroll: true });   // from one story to the next the sheet of a phone keeps its height, so the arrows stay under the finger
     if (say) $('#say').textContent = [m.title, m.role, m.when].filter(Boolean).join(', ');
   },
@@ -4851,19 +4935,20 @@ const UI = W.ui = {
   /* names side by side would cover each other: every second one steps up. Those nearer the viewer lie on top */
   spread() {
     const P = this.list.filter(m => m.at && m.pin.style.display !== 'none').sort((a, b) => a.at[0] - b.at[0]), done = []; if (!this.pw) { this.pw = 1; for (const m of this.list) m.bw = 0; } for (const m of P) if (!m.bw) { m.bw = m.pin.firstChild.offsetWidth; m.bh = m.pin.firstChild.offsetHeight; }
-    for (const m of P) { let up = 0; for (let k = 0; k < 4; k++) { const hit = done.find(q => Math.abs(q.at[0] - m.at[0]) < (q.bw + m.bw) / 2 + 3 && Math.abs((q.at[1] - q.up) - (m.at[1] - up)) < (q.bh + m.bh) / 2 + 5); if (!hit) break; up = Math.max(up, m.at[1] - (hit.at[1] - hit.up) + (hit.bh + m.bh) / 2 + 7); } m.up = up; done.push(m); m.pin.style.setProperty('--up', Math.round(up) + 'px'); m.pin.style.zIndex = Math.round(m.at[1] / 20); }
+    for (const m of P) { let up = 0; if (!this.dots) for (let k = 0; k < 4; k++) { const gap = this.all ? 1 : 5, hit = done.find(q => Math.abs(q.at[0] - m.at[0]) < (q.bw + m.bw) / 2 + 3 && Math.abs((q.at[1] - q.up) - (m.at[1] - up)) < (q.bh + m.bh) / 2 + gap); if (!hit) break; up = Math.max(up, m.at[1] - (hit.at[1] - hit.up) + (hit.bh + m.bh) / 2 + 7); } m.up = up; done.push(m); m.pin.style.setProperty('--up', Math.round(up) + 'px'); m.pin.style.zIndex = Math.round(m.at[1] / 20); }
   },
-  /* little room for the pins (a narrow window, or the whole map at once): the year only, the name when the pointer is on one */
-  setFew(few) { this.few = !!few; this.pw = 0; $('#pins').classList.toggle('few', this.few); for (const m of this.list) m.pin.querySelector('b').textContent = this.few ? shortYear(m.year) : m.year; },
+  /* little room for the pins (a narrow window): the year only, the name when the pointer is on one. On the whole map the short year and the name stand in one line */
+  setFew(few) { this.few = !!few; this.pw = 0; $('#pins').classList.toggle('few', this.few); for (const m of this.list) m.pin.querySelector('b').textContent = this.few ? (this.all && !m.year ? '' : shortYear(m.year)) : m.year; },
   /* pins and the prompt follow the picture */
   tick() {
-    { const far = Cam.mode === 'map' && Cam.wide && !!Cam.cur && Cam.cur.zoom < .9; if (far !== !!this.far) { this.far = far; this.setFew(this.narrow || far); } }
+    /* the whole map: name tags where there is room for 28 of them, else the coloured dots the list has too, with the name when the pointer is on one */
+    const all = Cam.mode === 'whole', dots = all && (Cam.free.r - Cam.free.l) < 820; if (all !== !!this.all || dots !== !!this.dots) { this.all = all; this.dots = dots; document.documentElement.classList.toggle('whole', all); $('#pins').classList.toggle('dots', dots); $('#pins').classList.toggle('all', all && !dots); this.setFew(all ? !dots : this.narrow); if (W.minimap) W.minimap.last = 0; }
     if (W.hover && !(this.h = ((this.h || 0) + 1) % 7)) { const q = W.pick(W.hover[0] / innerWidth, W.hover[1] / innerHeight); $('#world').classList.toggle('pick', !!(q && q.stop)); }
-    const f = Cam.free, map = Cam.mode === 'far', H = W.hero; document.documentElement.classList.toggle('mapped', map && Cam.k > .55);
+    const f = Cam.free, map = all || Cam.mode === 'far', H = W.hero; document.documentElement.classList.toggle('mapped', map && Cam.k > .55);
     /* where the page's own things lie over the picture: the renderer keeps its word plates out from under them */
     if (!((this.ko = (this.ko || 0) + 1) % 6)) R.keepOut = ['#panel', '#tools', '#enter', '#hint', '#cmd .chips', '#card'].map(q => $(q)).filter(e => e && !e.hidden).map(e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; }).filter(b => b[2] > b[0] && b[3] > b[1]);
     const put = (e, x, y, z, oy = 0) => { const p = R.project(x, y, z), on = p[2] > 0 && p[0] > -.05 && p[0] < 1.05 && p[1] > -.05 && p[1] < 1.05; e.style.display = on ? '' : 'none'; if (on) e.style.transform = `translate(${(p[0] * f.w).toFixed(1)}px,${(p[1] * f.h + oy).toFixed(1)}px)`; return [p[0] * f.w, p[1] * f.h + oy]; };
-    if (map) { for (const m of this.list) { const s = m.stop || (m.stop = W.stopOf(m.id)); if (!W.tiles.isRevealed(s.yardTiles[0][0], s.yardTiles[0][1]) && !W.tiles.isRevealed(s.yardTiles[1][0], s.yardTiles[1][1])) { m.pin.style.display = 'none'; m.at = null; continue; } m.at = put(m.pin, s.x, s.y + 5.6, s.z, -4); } /* a hidden experience has no pin */ put(this.you, H.x, H.y + 1, H.z); if (!((this.n = (this.n || 0) + 1) % 12) || !this.pw) this.spread(); }
+    if (map) { for (const m of this.list) { const s = m.stop || (m.stop = W.stopOf(m.id)); if (all ? !W.placeShown(s) : !W.tiles.isRevealed(s.yardTiles[0][0], s.yardTiles[0][1]) && !W.tiles.isRevealed(s.yardTiles[1][0], s.yardTiles[1][1])) { m.pin.style.display = 'none'; m.at = null; continue; } m.at = put(m.pin, s.x, s.y + 5.6, s.z, -4); } /* a hidden experience has no pin */ put(this.you, H.x, H.y + 1, H.z); if (!((this.n = (this.n || 0) + 1) % 12) || !this.pw) this.spread(); }
     const e = $('#enter'), n = H.near, show = !map && n && n.kind !== 'start' && H.inside !== n && !H.route && W.started;
     if (show) { if (this.entered !== n.id) { this.entered = n.id; e.firstElementChild.textContent = this.DO[n.id] || 'Step inside'; } const s = n.place ? n.place.base.pt(0, 0, n.d / 2) : [n.x, n.y, n.z]; e.hidden = false; const p = R.project(s[0], s[1] + 2.5, s[2]), w = e.offsetWidth; e.style.transform = `translate(${clamp(p[0] * f.w - w / 2, f.l + 10, f.r - w - 10).toFixed(1)}px,${clamp(p[1] * f.h - 46, f.t + 6, f.b - 60).toFixed(1)}px)`; } else if (!e.hidden) e.hidden = true;
   },
@@ -4980,10 +5065,10 @@ const Mini = W.minimap = {
     else for (const k of S) { const [tx, tz] = tun(k); if (tx >= tx0 && tx <= tx1 && tz >= tz0 && tz <= tz1) sq(k, tx, tz); }
     /* the present view */
     if (V) { c.fillStyle = this.ink; for (let i = 0; i < 4; i++) { const a = V[i], b = V[(i + 1) % 4]; this.line(c, Math.round(a[0] * m) - g.ox, Math.round(a[1] * m) - g.oy, Math.round(b[0] * m) - g.ox, Math.round(b[1] * m) - g.oy, w, h); } }
-    /* the experiences: a dot in the tone, hollow while its yard is in the fog. On the small map one that lies outside is held at the edge */
+    /* the experiences: a dot in the tone, hollow until its story has been open. On the small map one that lies outside is held at the edge */
     let found = 0; const r = g.edge ? (p >= 5 ? 3 : 2) : p >= 20 ? 5 : p >= 11 ? 4 : 3;
     for (const s of W.exps) {
-      const f = s.yardTiles.some(q => S.has(tkey(q[0], q[1]))); if (f) found++; let x = Math.round(s.x * m) - g.ox, y = Math.round(s.z * m) - g.oy;
+      const f = W.seen.has(s.id); if (f) found++; let x = Math.round(s.x * m) - g.ox, y = Math.round(s.z * m) - g.oy;
       if (g.edge) { x = clamp(x, r + 2, w - r - 3); y = clamp(y, r + 2, h - r - 3); } else if (x < -r || y < -r || x > w + r || y > h + r) continue;
       /* the end of the road has no year: a mark of its own (a diamond with an ink heart) and no label */
       if (!s.year || s.kind === 'end') { c.fillStyle = this.paper; this.diamond(c, x, y, r + 3); c.fillStyle = this.TONE[s.tone] || this.TONE.slate; this.diamond(c, x, y, r + 2); c.fillStyle = this.paper; this.diamond(c, x, y, f ? r - 1 : r); c.fillStyle = this.ink; if (f) this.diamond(c, x, y, Math.max(1, r - 3)); continue; }
@@ -5002,12 +5087,13 @@ const Mini = W.minimap = {
   },
   draw(V) {
     this.geo = this.small(); let found = this.paint(this.cv, this.geo, V); if (this.open) { this.bgeo = this.large(); found = this.paint(this.bcv, this.bgeo, V); } this.draws++;
-    const s = found + ' of ' + W.exps.length + ' places found'; if (s !== this.said) { this.said = s; this.count.innerHTML = found + ' of ' + W.exps.length + '<span class="w"> places</span> found'; this.bcount.textContent = s; }
+    const s = found + ' of ' + W.exps.length + ' places visited'; if (s !== this.said) { this.said = s; this.count.innerHTML = found + ' of ' + W.exps.length + '<span class="w"> places</span> visited'; this.bcount.textContent = s; }
   },
   /* every frame: ten times a second it asks whether anything on the map has changed, and paints only then */
   tick() {
     if (!this.el) return; const now = performance.now(); if (now - this.last < 100) return; this.last = now;
-    const hide = !this.tools || this.tools.hidden || this.open || this.tools.classList.contains('folded'); if (this.el.hidden !== hide) { this.el.hidden = hide; this.sig = ''; } if (hide && !this.open) return;
+    const hide = !this.tools || this.tools.hidden || this.open || Cam.mode === 'whole' || this.tools.classList.contains('folded');   // the whole map is on the screen already: a small copy of it says nothing
+    if (this.el.hidden !== hide) { this.el.hidden = hide; this.sig = ''; } if (hide && !this.open) return;
     const H = W.hero, V = this.corners(), U = W.units && W.units.list, q = this.open ? .5 : 1.5;
     let s = TL.revealed.size + '|' + Math.round(H.x / q) + ',' + Math.round(H.z / q) + ',' + Math.round((H.face || 0) * 4) + '|' + this.cv.clientWidth + (this.open ? '|o' : '|-');
     if (V) for (const v of V) s += '|' + Math.round(v[0] / q / 2) + ',' + Math.round(v[1] / q / 2);
@@ -5065,26 +5151,40 @@ W.blink = fn => {
 W.jump = id => { if (!W.stopOf(id)) return; W.started = true; W.blink(() => { UI.held = false; W.visit(id, true); W.cut(); }); };   // a panel the reader has folded stays folded: its head then says where he is
 /* a point of a map: the nearest ground there that he can stand on */
 W.jumpTo = (x, z) => { W.started = true; W.blink(() => { const H = W.hero; TL.reveal(x, z, 30); TL.born.clear(); const q = W.nav.snap(x, z, 14); if (!q) return; UI.hint(null); W.hinting = false; W.target = null; W.flag = null; H.dest = null; H.put(q[0], q[1], H.ry); W.told = null; UI.cur = null; UI.mark(); UI.home(); Cam.set('walk'); W.pressed(false); W.cut(); }); };   // the story of the place he left is closed; one he lands in front of opens by itself
-W.step = d => { W.flush(); const i = UI.list.findIndex(m => m.id === UI.cur), n = UI.list[i + d]; if (n) W.jump(n.id); else if (d > 0) W.blink(() => { UI.cur = null; UI.mark(); UI.home(); W.toStart(); Cam.set('walk'); W.pressed(false); W.cut(); }); };
+W.step = d => { W.flush(); const i = UI.list.findIndex(m => m.id === UI.cur), n = UI.list[i + d]; if (n) W.jump(n.id); else if (d > 0) W.blink(() => { UI.cur = null; UI.mark(); UI.home(); W.toStart(); Cam.set('whole'); W.pressed(false); W.cut(); }); };
 W.homeSpot = () => [12, 12, Math.PI / 4];                       // the middle of the plaza, open ground on all four sides
 W.toStart = () => { const q = W.homeSpot(); W.hero.put(q[0], q[1], q[2]); W.hero.face = q[2]; W.hero.dest = null; };
 W.begin = () => W.jump(UI.cur && W.hero.maxS > 20 ? UI.cur : UI.list[0].id);
-W.hintStart = () => { W.hinting = true; UI.hint(matchMedia('(pointer:coarse)').matches ? 'Tap where you want to go.' : 'Arrow keys or WASD to walk. Click where you want to go.', 3600000); };
+/* the first hint: the keys as they lie on the keyboard, and the two things a mouse does. The words for a screen reader are in the hidden span */
+W.hintStart = () => {
+  W.hinting = true; if (matchMedia('(pointer:coarse)').matches) { UI.hint('Tap a place to go there. Pinch to zoom.', 3600000); return; }
+  const cap = s => `<kbd>${s}</kbd>`, arrow = a => cap(`<svg viewBox="0 0 12 12"><path d="M6 10V2.5M2.8 5.6L6 2.4l3.2 3.2" transform="rotate(${a} 6 6)"/></svg>`), mouse = d => `<svg class="mouse" viewBox="0 0 20 28"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5"/>${d}</svg>`;
+  UI.hint(`<span class="sr">Arrow keys or WASD to walk. Click a place to go there. Scroll to zoom.</span><span class="how" aria-hidden="true"><span><span class="keys">${['W', 'A', 'S', 'D'].map(cap).join('')}</span><span class="keys">${[0, -90, 180, 90].map(arrow).join('')}</span>Walk</span><span>${mouse('<path class="f" d="M10 1.5A8.5 8.5 0 0 0 1.5 10v2H10z"/>')}Go to a place</span><span>${mouse('<path d="M10 7v5"/>')}Zoom</span></span>`, 3600000);
+};
 W.pressed = on => $('#mapbtn').setAttribute('aria-pressed', !!on);
 /* the Map button and M: the far view and back */
 W.map = force => { const on = force == null ? Cam.mode !== 'far' : force, H = W.hero; if (on) Cam.set('far'); else if (H.inside && H.inside.place && !H.route) Cam.set('place', H.inside); else Cam.set('walk'); W.pressed(on); };
-W.enter = () => { const n = W.hero.near; if (n && Cam.mode !== 'far') W.visit(n.id); };
+W.enter = () => { const n = W.hero.near; if (n && Cam.mode !== 'far' && Cam.mode !== 'whole') W.visit(n.id); };
+/* out to the whole map: All milestones, his name, Escape, the wheel */
+W.whole = () => { W.flush(); W.target = null; Cam.set('whole'); W.pressed(false); };
 W.hero.onManual = () => { W.target = null; W.hero.dest = null; };
-/* wheel and pinch: one step between the three views. d = 1 closer (far -> walk -> the place he stands at), -1 farther. Never a free zoom. */
-W.zoomStep = d => {
-  const H = W.hero, s = H.inside || H.near; Cam.idle = 0;
-  if (d > 0) { if (Cam.mode === 'far') { Cam.set('walk'); Cam.asked = true; W.pressed(false); } else if (Cam.mode === 'walk' && s && s.place) Cam.set('place', s); }
+/* wheel and pinch: one step between the four views. d = 1 closer (the whole map -> far -> walk -> the place he stands at), -1 farther. Never a free zoom.
+   at: where the pointer is. Coming closer, the ground under it stays under it, so one can look at a part of the map without sending him there */
+W.zoomStep = (d, at) => {
+  const H = W.hero, s = H.inside || H.near, o = d > 0 && at ? R.ray(at[0] / innerWidth, at[1] / innerHeight) : null, t = o ? -o.o[1] / o.d[1] : 0, q = o && { x: o.o[0] + o.d[0] * t, y: 0, z: o.o[2] + o.d[2] * t }; Cam.idle = 0;
+  if (d > 0) {
+    if (Cam.mode === 'whole') { Cam.set('far'); if (q) Cam.about(q, at[0], at[1]); }
+    else if (Cam.mode === 'far') { Cam.set('walk'); Cam.asked = true; W.pressed(false); if (q) Cam.about(q, at[0], at[1]); } else if (Cam.mode === 'walk' && s && s.place && hyp(Cam.pan[0], Cam.pan[1]) < 12) Cam.set('place', s);
+  }
+  else if (Cam.mode === 'far') W.whole();
   else if (Cam.mode === 'place') { Cam.set('walk'); Cam.asked = true; } else if (Cam.mode === 'walk') { Cam.set('far'); W.pressed(true); }
 };
 /* a click or tap in the picture: on a place, walk in; on the ground, an order for the current unit (W.order). The picture is where one walks */
 W.tap = (x, y, e) => {
   if (W.command && W.command.tap(x, y, e || {})) return;                     // a person, the walker or a marker (src/67-command.js)
-  const h = W.pick(x / innerWidth, y / innerHeight); if (!h) return; if (h.stop) { const far = Cam.mode === 'far'; if (W.goPlace) W.goPlace(h.stop.id, far); else (far ? W.jump : W.visit)(h.stop.id); return; }   // a place in the picture: he walks in; seen from far it is a jump, like its name tag
+  let h = W.pick(x / innerWidth, y / innerHeight); if (!h) return; const all = Cam.mode === 'whole';
+  if (all) { let best = null, bd = 26; for (const s of W.exps) { const p = R.project(s.x, 2, s.z), d = hyp(p[0] * innerWidth - x, p[1] * innerHeight - y); if (d < bd) { bd = d; best = s; } } if (best) h = { stop: best }; if (!h.stop && !W.unit) { W.jumpTo(h.x, h.z); return; } }   // on the whole map a click is a jump: to the milestone nearest to it, else to that ground
+  if (h.stop) { const far = all || Cam.mode === 'far'; if (W.goPlace) W.goPlace(h.stop.id, far); else (far ? W.jump : W.visit)(h.stop.id); return; }   // a place in the picture: he walks in; seen from far it is a jump, like its name tag
   const mine = !W.unit; W.started = true; if (mine) W.target = null; const len = W.order(h.x, h.z); if (len == null || len < 0) return; W.flag = [h.x, h.z, 1]; if (mine && Cam.mode === 'place') Cam.set('walk');
 };
 
@@ -5096,13 +5196,13 @@ W.input = cv => {
     if (dirs[e.code]) { if (e.code.startsWith('Arrow') && at(e, '#scroll') && !at(e, 'button,a')) return; e.preventDefault(); Keys.shift = e.shiftKey; if (!D.size) Keys.since = W.clock; D.add(e.code); W.started = true; return; }
     if (e.key === 'Shift') Keys.shift = true; if (e.repeat) return;
     if (/^Key[MENPH]$/.test(e.code) || e.key === 'Escape' || (e.key === 'Enter' && !at(e, 'button,a'))) e.preventDefault();   // a key the page acts on is the page's own
-    if (e.code === 'KeyM') W.map(); else if (e.code === 'KeyE' || (e.key === 'Enter' && !at(e, 'button,a'))) W.enter(); else if (e.code === 'KeyN') W.step(1); else if (e.code === 'KeyP') W.step(-1); else if (e.code === 'KeyH') UI.hideAll(); else if (e.key === 'Escape') { e.preventDefault(); if (Cam.mode === 'far') W.map(false); else UI.home(true); }
+    if (e.code === 'KeyM') W.map(); else if (e.code === 'KeyE' || (e.key === 'Enter' && !at(e, 'button,a'))) W.enter(); else if (e.code === 'KeyN') W.step(1); else if (e.code === 'KeyP') W.step(-1); else if (e.code === 'KeyH') UI.hideAll(); else if (e.key === 'Escape') { e.preventDefault(); if (Cam.mode === 'far') W.map(false); else { UI.home(true); W.whole(); } }
   });
   addEventListener('keyup', e => { D.delete(e.code); if (e.key === 'Shift') Keys.shift = false; }); addEventListener('blur', () => D.clear());
   W.readKeys = () => {
     let x = 0, z = 0; for (const k of D) { const d = dirs[k]; if (d) { x += d[0]; z += d[1]; } } if (!x && !z) { K.x = K.z = 0; return; }
     /* up on the keyboard is up on the screen: north-west */
-    const l = Math.hypot(x, z), a = R.yaw; x /= l; z /= l; K.x = x * Math.cos(a) + z * Math.sin(a); K.z = -x * Math.sin(a) + z * Math.cos(a); K.run = Keys.shift || W.clock - (Keys.since || 0) > 1; if (Cam.mode === 'place') Cam.set('walk');   // a key held longer than a second lets him run
+    const l = Math.hypot(x, z), a = R.yaw; x /= l; z /= l; K.x = x * Math.cos(a) + z * Math.sin(a); K.z = -x * Math.sin(a) + z * Math.cos(a); K.run = Keys.shift || W.clock - (Keys.since || 0) > 1; if (Cam.mode === 'place' || Cam.mode === 'whole') Cam.set('walk');   // a key held longer than a second lets him run
   };
   /* mouse and touch. A press that moves less than 8 px is a click: walk there. A drag (mouse or one finger) pushes the picture across the map.
      Wheel and two fingers step between the resting views. A right click is an order for whoever is selected; the middle button does nothing. */
@@ -5115,7 +5215,7 @@ W.input = cv => {
   });
   addEventListener('pointermove', e => {
     const p = P.get(e.pointerId); if (!p) { if (e.target === cv) W.hover = e.pointerType === 'mouse' ? [e.clientX, e.clientY] : null; return; } const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-    if (P.size >= 2) { const [a, b] = [...P.values()], d = hyp(a.x - b.x, a.y - b.y); if (d > Math.max(span, 30) * 1.35) { W.zoomStep(1); span = d; } else if (d < span / 1.35) { W.zoomStep(-1); span = d; } return; }   // a pinch: one step each time the distance between the fingers has grown or shrunk by a factor of 1.35 since the last step (or since they came down), so a long pinch goes on through the views
+    if (P.size >= 2) { const [a, b] = [...P.values()], d = hyp(a.x - b.x, a.y - b.y); if (d > Math.max(span, 30) * 1.35) { W.zoomStep(1, [(a.x + b.x) / 2, (a.y + b.y) / 2]); span = d; } else if (d < span / 1.35) { W.zoomStep(-1); span = d; } return; }   // a pinch: one step each time the distance between the fingers has grown or shrunk by a factor of 1.35 since the last step (or since they came down), so a long pinch goes on through the views
     moved = Math.max(moved, hyp(p.x - p.x0, p.y - p.y0)); if (moved >= 8 && !multi && p.own) { cv.classList.add('grab'); Cam.drag(dx, dy); }
   });
   const up = e => { const p = P.get(e.pointerId); if (!p) return; P.delete(e.pointerId); if (P.size) return; Cam.held = false; cv.classList.remove('grab'); if (e.type === 'pointerup' && moved < 8 && !multi && p.own) { if (e.pointerType === 'touch') W.tapT = performance.now(); W.tap(e.clientX, e.clientY, e); } };
@@ -5130,7 +5230,7 @@ W.input = cv => {
   addEventListener('wheel', e => {
     if (!onMap(e)) { if (live() && e.ctrlKey) e.preventDefault(); return; }
     e.preventDefault(); const now = performance.now(); if (now < lock) { lock = Math.max(lock, now + 180); return; } if (now - last > 260) acc = 0; last = now;
-    acc += clamp(e.deltaY * (e.deltaMode === 1 ? 30 : 1), -120, 120) * (e.ctrlKey ? 4 : 1); if (Math.abs(acc) >= 48) { W.zoomStep(acc < 0 ? 1 : -1); acc = 0; lock = now + 420; }
+    acc += clamp(e.deltaY * (e.deltaMode === 1 ? 30 : 1), -120, 120) * (e.ctrlKey ? 4 : 1); if (Math.abs(acc) >= 48) { W.zoomStep(acc < 0 ? 1 : -1, [e.clientX, e.clientY]); acc = 0; lock = now + 420; }
   }, { passive: false });
   for (const n of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(n, e => { if (live()) e.preventDefault(); }, { passive: false });
   addEventListener('touchmove', e => { if (live() && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -5178,12 +5278,12 @@ W.start = () => {
   const cv = $('#world'), small = Math.min(innerWidth, innerHeight) < 560; if (!R.init(cv, { shadow: small ? 1536 : 2048 })) return;
   W.q = { n: 0, sum: 0, dpr: Math.min(devicePixelRatio || 1, 2) }; Cam.calm = matchMedia('(prefers-reduced-motion:reduce)').matches; const root = document.documentElement;
   /* the canvas has the screen's own pixels; one texel is a whole number of them, as close to W.PX as that allows */
-  UI.size = c => { const d = devicePixelRatio || 1, w = Math.round(innerWidth * d), h = Math.round(innerHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } R.S = Math.max(1, Math.round((Math.min(innerWidth, innerHeight) < 560 ? W.PX.phone : W.PX.desk) * d)); W.px = R.S / d; }; UI.init(); UI.live(false); root.dataset.view = 'home';
+  UI.size = c => { const d = devicePixelRatio || 1, w = Math.round(innerWidth * d), h = Math.round(innerHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } W.S0 = Math.max(1, Math.round((Math.min(innerWidth, innerHeight) < 560 ? W.PX.phone : W.PX.desk) * d)); if (!Cam.cur) { R.S = W.S0; W.px = R.S / d; } }; UI.init(); UI.live(false); root.dataset.view = 'home';
   const wanted = () => { const h = decodeURIComponent(location.hash.slice(1)).replace('stage-talk', 'stage'); return UI.list.some(m => m.id === h) ? h : null; };
   setTimeout(() => {
     try {
       const a = performance.now(); R.noSea = true; R.clear = PX.code(W.voidColour || '#fffcf6');   // the empty space round the land is the page's own cream
-      TL.init(); W.hero.init(); W.toStart(); W.hero.maxS = 0; Cam.mode = 'walk'; W.input(cv); UI.layout(); W.rebound(12, 12); W.view = Cam.tick(0); TL.stream(0, W.view, 500);
+      TL.init(); W.hero.init(); W.toStart(); W.hero.maxS = 0; Cam.mode = wanted() ? 'walk' : 'whole'; TL.openField(!wanted()); W.input(cv); UI.layout(); W.rebound(12, 12); W.view = Cam.tick(0); TL.stream(0, W.view, 500);
       if (wanted()) { W.visit(wanted(), true); W.hero.day = W.hero.s / Road.len; W.view = Cam.tick(0); TL.stream(0, W.view, 500); } else W.hintStart();
       for (const b of $$('.asread')) b.addEventListener('click', e => { e.preventDefault(); W.plain(true); }); $('#again').addEventListener('click', () => { UI.setHash(''); location.reload(); }); addEventListener('hashchange', () => { const q = wanted(); if (q && q !== UI.cur) W.jump(q); }); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); W.plain(); });
       R.setAtlas(); for (const f of W.hooks.built) f(); W.times = { build: Math.round(performance.now() - a) };

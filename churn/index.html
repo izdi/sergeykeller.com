@@ -1,77 +1,80 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    
 <meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="chrome=1">
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="referrer" content="no-referrer">
-
-<title>
-Churn - ~
-</title>
-
-
-
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="/css/main.min.81bbafc4df93b11c1c3e2449464373c384aa4903731b4fc7a77dfcdd979e184f.css" integrity="sha256-gbuvxN&#43;TsRwcPiRJRkNzw4SqSQNzG0/Hp3383ZeeGE8=" crossorigin="anonymous" media="screen">
-
-
-
- 
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Didact+Gothic">
-
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Churn"/>
-<meta name="twitter:description" content=" Product Tank, 02.2020 Preso: Churn
-Reads  SaaS metrics: The no-BS guide to understanding churn by @Steli (Close.io) https://www.forentrepreneurs.com/why-churn-is-critical-in-saas/ https://www.intercom.com/blog/designing-user-offboarding/ We looked into why our subscribers churned–with the help of machine learning Product-Led Growth, Chapter 15 https://brightback.com/blog/how-to-reduce-churn 2019 State of Customer Retention Survey: B2B, B2C, hybrid  "/>
-
-<meta property="og:title" content="Churn" />
-<meta property="og:description" content=" Product Tank, 02.2020 Preso: Churn
-Reads  SaaS metrics: The no-BS guide to understanding churn by @Steli (Close.io) https://www.forentrepreneurs.com/why-churn-is-critical-in-saas/ https://www.intercom.com/blog/designing-user-offboarding/ We looked into why our subscribers churned–with the help of machine learning Product-Led Growth, Chapter 15 https://brightback.com/blog/how-to-reduce-churn 2019 State of Customer Retention Survey: B2B, B2C, hybrid  " />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://izdi.github.io/churn/" />
-<meta property="article:published_time" content="2020-02-11T21:42:03+03:00" />
-<meta property="article:modified_time" content="2020-02-11T21:42:03+03:00" />
-    <title>
-        Churn
-    </title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with customer churn: talk, slides and reading list</title>
+<meta name="description" content="How to split customer churn before trying to fix it. An English summary of Sergey Keller’s 2020 ProductTank talk, a SQL query to start with, slides and a reading list.">
+<link rel="canonical" href="https://sergeykeller.com/churn/">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<link rel="preload" href="/fonts/Jersey15-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GoogleSansFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/atom+xml" title="Sergey Keller" href="/feed.xml">
+<meta property="og:title" content="Working with customer churn: talk, slides and reading list">
+<meta property="og:description" content="How to split customer churn before trying to fix it. An English summary of Sergey Keller’s 2020 ProductTank talk, a SQL query to start with, slides and a reading list.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sergeykeller.com/churn/">
+<meta property="og:image" content="https://sergeykeller.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d24" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Working with customer churn: talk, slides and reading list","description":"How to split customer churn before trying to fix it. An English summary of Sergey Keller’s 2020 ProductTank talk, a SQL query to start with, slides and a reading list.","url":"https://sergeykeller.com/churn/","mainEntityOfPage":"https://sergeykeller.com/churn/","datePublished":"2020-02-11","dateModified":"2026-12-30","image":"https://sergeykeller.com/img/og.png","author":{"@type":"Person","@id":"https://sergeykeller.com/#person","name":"Sergey Keller","url":"https://sergeykeller.com/about/"}}</script>
 </head>
+<body class="growth">
+<a class="skip" href="#text">Skip to the text</a>
 
-<body>
-    <div class="wrap">
-        <div class="section" id="title">Churn</div>
+<header class="top"><a class="me" href="/"><picture><source srcset="/img/walker-night.png" media="(prefers-color-scheme: dark)"><img src="/img/walker.png" width="20" height="46" alt=""></picture>Sergey Keller</a>
+<button class="menu" type="button" popovertarget="nav">Menu</button>
+<nav id="nav" popover aria-label="Main"><a href="/">Map</a><a href="/product-led-growth/">Product-led growth</a><a href="/work/">Work</a><a href="/speaking/">Talks</a><a href="/activity/">Activity</a><a href="/about/">About</a><a href="/work-with-me/">Write to me</a></nav></header>
+<a class="band door" href="/#stage-talk"><picture><source srcset="/img/stage-night.png" media="(prefers-color-scheme: dark)"><img src="/img/stage.png" width="1800" height="300" alt="A stage with a leaking barrel on it, and a few people watching."></picture><span class="tag">See on the map</span></a>
+<main id="text">
+<h1>Working with customer churn</h1>
+<p class="lead">“Churn” is several problems under one name, and each needs a different answer. This is an English summary of the talk I gave at ProductTank Minsk on 27 February 2020, as Growth Product Manager at PandaDoc, with a query to start from.</p>
+<p><a href="https://docs.google.com/presentation/d/1B7b0mzXsD4iMEaqlnzNjHmBxMw_irzw5NEI2NWmzj_0/edit?usp=sharing">Slides</a> · <a href="https://www.youtube.com/watch?v=JckMspGOKIA">Video, 9 and a half minutes, in Russian</a></p>
+<h2>Count it twice</h2>
+<p><strong>Customers lost,</strong> as a share of the customers you had. <strong>Money lost,</strong> as a share of the monthly revenue you had. The first can look terrible while the second is fine, if the ones who leave are small.</p>
+<p>Then add what the remaining customers did: upgrades and returns on one side, downgrades on the other. When they add more than the leavers take away, net churn is negative, and the business grows without a single new customer.</p>
+<h2>How they leave</h2>
+<p><strong>They decide to.</strong> They cancel, remove their card, or do not renew a contract.</p>
+<p><strong>They do not decide to.</strong> A payment fails. This needs no persuasion, only time: keep the account working while the payment is retried. The slides compare 7 days with 21.</p>
+<h2>Why they leave</h2>
+<p>Among those who decided, I split the reasons in two.</p>
+<div class="scroll"><table><thead><tr><th scope="col">You could not have changed it</th><th scope="col">You could have</th></tr></thead><tbody><tr><td>The business is seasonal</td><td>A feature is missing</td></tr><tr><td>They have too few deals to need it</td><td>It does not work reliably</td></tr><tr><td>They closed down</td><td>It is not worth the price</td></tr><tr><td>They are restructuring</td><td>It is too hard to use</td></tr><tr><td></td><td>Support did not help</td></tr><tr><td></td><td>They never got started with it</td></tr></tbody></table></div>
+<p>The right column is where product work pays off. Poor onboarding turns up there months later.</p>
+<h2>The table to build first</h2>
+<p>Kind of churn, by monthly or annual plan, by size of customer, in customers and in money. It shows at once whether you are losing many small accounts or a few that matter.</p>
+<pre tabindex="0"><code>with churned as (
+  select
+    plan_term,  -- monthly or annual
+    segment,    -- down, target or up market
+    mrr,
+    case
+      when payment_failed then 'payment failed'
+      when reason in ('seasonal business', 'too few deals', 'closed down', 'restructuring')
+        then 'not regrettable'
+      else 'regrettable'
+    end as kind
+  from cancellations
+  where left_on &gt;= '2026-10-01' and left_on &lt; '2027-01-01'
+)
+select
+  kind, plan_term, segment,
+  count(*) as customers,
+  sum(mrr) as mrr
+from churned
+group by kind, plan_term, segment
+order by mrr desc;</code></pre>
+<p>The table names and reasons are examples. Tested on made-up data.</p>
+<h2>What to do about each</h2>
+<ul><li><strong>Could have changed it:</strong> fix quality and speed, help people adopt what they already pay for, look honestly at what the product they left for does better, and check the price.</li><li><strong>Could not have changed it:</strong> offer a pause, a discount or a free plan. Or let them go.</li><li><strong>Payment failed:</strong> give them time, and keep the door open.</li></ul>
+<h2>Before they leave</h2>
+<ul><li>Look after the person inside the company who chose you.</li><li>Talk regularly, and call.</li><li>Start the renewal conversation 90 to 120 days before the contract ends.</li><li>Support waits for a problem. Customer success goes looking for one.</li></ul>
+<h2>Reading list</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=BOd1W3kJLjI">SaaS metrics: the no-BS guide to understanding churn</a>, Close, video</li><li><a href="https://www.forentrepreneurs.com/why-churn-is-critical-in-saas/">Why churn is critical in SaaS</a>, For Entrepreneurs</li><li><a href="https://www.intercom.com/blog/designing-user-offboarding/">Designing user offboarding</a>, Intercom</li><li><a href="https://medium.com/mittmedia/we-looked-into-why-our-subscribers-churned-with-machine-learning-d1ac1adf8009">We looked into why our subscribers churned</a>, MittMedia</li><li><a href="https://productled.com/book/">Product-Led Growth</a>, chapter 15</li><li><a href="https://cdn.brightback.com/assets/Brightback-2019-State-of-Customer-Retention-Survey.pdf">2019 State of Customer Retention survey</a>, Brightback, PDF</li></ul>
+<p class="meta stamp">First published <time datetime="2020-02-11">11 February 2020</time>, rewritten <time datetime="2026-12-30">30 December 2026</time> by <a href="/about/">Sergey Keller</a></p>
+</main>
+<footer><p><!--email_off--><a href="mailto:hello@sergeykeller.com">hello@sergeykeller.com</a><!--/email_off--></p><p><a href="https://www.linkedin.com/in/sergeykeller/">LinkedIn</a> <a href="https://github.com/izdi">GitHub</a> <a href="https://www.growthmentor.com/mentors/sergey-keller">GrowthMentor</a> <a href="/feed.xml">Feed</a></p></footer>
 
-        <div class="section" id="content">
-
-            <h1 id="product-tank-02-2020">Product Tank, 02.2020</h1>
-
-            <p>Deck: <a href="https://docs.google.com/presentation/d/1B7b0mzXsD4iMEaqlnzNjHmBxMw_irzw5NEI2NWmzj_0/edit?usp=sharing">Churn</a></p>
-
-            <h1 id="reads">Reads</h1>
-
-                <ul>
-                    <li><a href="https://www.youtube.com/watch?v=BOd1W3kJLjI">SaaS metrics: The no-BS guide to understanding churn by @Steli (Close.io)</a></li>
-                    <li><a href="https://www.forentrepreneurs.com/why-churn-is-critical-in-saas/">https://www.forentrepreneurs.com/why-churn-is-critical-in-saas/</a></li>
-                    <li><a href="https://www.intercom.com/blog/designing-user-offboarding/">https://www.intercom.com/blog/designing-user-offboarding/</a></li>
-                    <li><a href="https://medium.com/mittmedia/we-looked-into-why-our-subscribers-churned-with-machine-learning-d1ac1adf8009">We looked into why our subscribers churned–with the help of machine learning</a></li>
-                    <li><a href="https://productled.com/book/">Product-Led Growth, Chapter 15</a></li>
-                    <li><a href="https://brightback.com/blog/how-to-reduce-churn">https://brightback.com/blog/how-to-reduce-churn</a></li>
-                    <li><a href="https://cdn.brightback.com/assets/Brightback-2019-State-of-Customer-Retention-Survey.pdf">2019 State of Customer Retention Survey: B2B, B2C, hybrid</a></li>
-                </ul>
-            </div>      
-        </div>
-    </div>
 </body>
 </html>

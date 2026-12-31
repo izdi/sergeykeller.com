@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI agent failed its own 15-point audit</title>
+<meta name="description" content="Sergey Keller audited the AI agent in his own product against a 15-item checklist. One write could skip the approval step. What he found, fixed and shipped the same day.">
+<link rel="canonical" href="https://sergeykeller.com/work/agent-harness-audit/">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<link rel="preload" href="/fonts/Jersey15-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GoogleSansFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/atom+xml" title="Sergey Keller" href="/feed.xml">
+<meta property="og:title" content="My AI agent failed its own 15-point audit">
+<meta property="og:description" content="Sergey Keller audited the AI agent in his own product against a 15-item checklist. One write could skip the approval step. What he found, fixed and shipped the same day.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sergeykeller.com/work/agent-harness-audit/">
+<meta property="og:image" content="https://sergeykeller.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d24" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"My AI agent failed its own 15-point audit","description":"Sergey Keller audited the AI agent in his own product against a 15-item checklist. One write could skip the approval step. What he found, fixed and shipped the same day.","url":"https://sergeykeller.com/work/agent-harness-audit/","mainEntityOfPage":"https://sergeykeller.com/work/agent-harness-audit/","datePublished":"2026-12-18","dateModified":"2026-12-18","image":"https://sergeykeller.com/img/og.png","author":{"@type":"Person","@id":"https://sergeykeller.com/#person","name":"Sergey Keller","url":"https://sergeykeller.com/about/"}}</script>
+</head>
+<body class="code">
+<a class="skip" href="#text">Skip to the text</a>
+
+<header class="top"><a class="me" href="/"><picture><source srcset="/img/walker-night.png" media="(prefers-color-scheme: dark)"><img src="/img/walker.png" width="20" height="46" alt=""></picture>Sergey Keller</a>
+<button class="menu" type="button" popovertarget="nav">Menu</button>
+<nav id="nav" popover aria-label="Main"><a href="/">Map</a><a href="/product-led-growth/">Product-led growth</a><a href="/work/">Work</a><a href="/speaking/">Talks</a><a href="/activity/">Activity</a><a href="/about/">About</a><a href="/work-with-me/">Write to me</a></nav></header>
+<a class="band door" href="/#yard"><picture><source srcset="/img/yard-night.png" media="(prefers-color-scheme: dark)"><img src="/img/yard.png" width="1800" height="300" alt="A blue robot on a fenced test range, in front of a scoreboard."></picture><span class="tag">See on the map</span></a>
+<main id="text">
+<h1>My AI agent failed its own <span class="nb">15-point</span> audit</h1>
+<p class="lead">On 18 December 2026 I audited the AI agent in my own product against a <span class="nb">15-item</span> checklist. Two items were fully in place, ten only partly, and three were missing on purpose. One gap let a change skip the approval it should have waited for. The first fixes were in production the same day.</p>
+<h2>The agent</h2>
+<p>VibePLG is a SaaS for growing web products. It is in production, it has not launched yet, and I am its only engineer.</p>
+<p>Its agent answers questions about a site’s analytics, searches the web, and can act in the apps a user has connected. It runs no code and has no shell. The riskiest thing it can do is change something in one of those apps, so every such change is meant to stop and wait for a person to approve it.</p>
+<h2>The checklist</h2>
+<p>Fifteen things an agent needs around the model: sessions, state, memory, context, a tool registry, outside tool connections, tool execution, workflow, limits, a sandbox, a trust boundary, approvals, credentials, a trace, and evaluation.</p>
+<p>I gave the checklist to an AI coding agent and had it read the code without changing anything. I chose what to fix and what to ship.</p>
+<h2>What it found, and what I changed</h2>
+<h3>1. The approval step could be skipped</h3>
+<p>When the agent reads something a stranger could have written, the turn is marked as tainted. From then on, every change needs a person’s approval, even one the user has set to “Always allow”.</p>
+<p>A web search set that mark. Reading analytics did not. But anyone can send events to a public site id, so analytics text is a stranger’s text too. The agent could read analytics and then make an “Always allow” change with no approval card.</p>
+<p>I reproduced it as a failing test before touching the fix. Now the mark comes from the result itself: anything that carries third-party content says so, and the turn is marked from that.</p>
+<h3>2. A model call could hang forever</h3>
+<p>Nothing set a time limit. Now choosing a tool has 60 seconds, and an answer has 180 seconds in all.</p>
+<p>The first version of this fix was wrong. It also counted the time a slow reader took to receive the answer. A test with a slow reader showed it.</p>
+<h3>3. Nobody was counting tokens</h3>
+<p>The model reported its usage and the code dropped it. Now each turn adds it up, and past 100,000 tokens it starts no new model calls.</p>
+<h3>4. The logs held whole conversations</h3>
+<p>They were useful while building and wrong in production. Now a log line has ids, counts, durations, tokens and the reason the turn ended. The content prints only in development.</p>
+<h3>5. My cost figures were wrong, twice</h3>
+<p>The model I had configured cost 11 to 23 times what my own documentation said, because I had changed the model in October and not the text. My first corrected estimate was wrong too, about ten times too high. A measured turn on the test system cost about a third of a cent.</p>
+<h2>The result</h2>
+<ul><li>Worker tests went from 620 to 648 that day.</li><li>I broke four behaviours on purpose to check the tests. Each was caught.</li><li>The browser suite ended with 245 passed, 5 skipped and 2 failed. The two failures come and go, sit outside the agent, and also happen on the version before my change.</li></ul>
+<h2>What I would do differently</h2>
+<p>Put the word “untrusted” in the data from the first day. The knowledge that a source is unsafe lived in three places in my code, and they did not agree.</p>
+<h2>Not shown here</h2>
+<p>The audit found more than this page lists. I describe only what is fixed.</p>
+<p class="meta stamp">Written <time datetime="2026-12-18">18 December 2026</time> by <a href="/about/">Sergey Keller</a></p>
+</main>
+<footer><p><!--email_off--><a href="mailto:hello@sergeykeller.com">hello@sergeykeller.com</a><!--/email_off--></p><p><a href="https://www.linkedin.com/in/sergeykeller/">LinkedIn</a> <a href="https://github.com/izdi">GitHub</a> <a href="https://www.growthmentor.com/mentors/sergey-keller">GrowthMentor</a> <a href="/feed.xml">Feed</a></p></footer>
+
+</body>
+</html>

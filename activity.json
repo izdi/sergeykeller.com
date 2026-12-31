@@ -1,0 +1,445 @@
+{
+  "about": "Everything published, built and judged by Sergey Keller. https://sergeykeller.com/activity/",
+  "updated": "2026-12-30",
+  "items": [
+    {
+      "id": "2026-12-my-ai-agent-failed-its-own-15-point-audit",
+      "date": "2026-12-18",
+      "when": "18 December 2026",
+      "kind": "Article",
+      "topics": [
+        "Building software"
+      ],
+      "title": "My AI agent failed its own 15-point audit",
+      "summary": "I audited the AI agent in my own product against a 15-item checklist, reproduced one way around its approval step as a failing test, and shipped the first fixes the same day.",
+      "url": "https://sergeykeller.com/work/agent-harness-audit/",
+      "map": "yard"
+    },
+    {
+      "id": "2026-12-secret-santa",
+      "date": "2026-12-12",
+      "when": "12 December 2026",
+      "kind": "Open source",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Secret Santa",
+      "summary": "An account-free gift draw on Cloudflare Workers and D1. Open source.",
+      "url": "https://github.com/izdi/secret-santa",
+      "map": "kiosk"
+    },
+    {
+      "id": "2026-11-spectacle-rewritten-in-swift",
+      "date": "2026-11-15",
+      "when": "15 November 2026",
+      "kind": "Open source",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Spectacle, rewritten in Swift",
+      "summary": "The macOS window manager, rewritten for Apple silicon and current macOS. A fork of the original project.",
+      "url": "https://github.com/izdi/spectacle",
+      "map": null
+    },
+    {
+      "id": "2026-10-multiwhispr",
+      "date": "2026-10-22",
+      "when": "22 October 2026",
+      "kind": "Open source",
+      "topics": [
+        "Building software"
+      ],
+      "title": "MultiWhispr",
+      "summary": "A meeting recorder for macOS in Swift: my microphone on the left channel, the call on the right. Open source.",
+      "url": "https://github.com/izdi/multiwhispr",
+      "map": "kiosk"
+    },
+    {
+      "id": "2026-10-six-articles-on-building-ai-agents",
+      "date": "2026-10-03",
+      "when": "3 October 2026",
+      "kind": "Article",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Six articles on building AI agents",
+      "summary": "Building an agent, implementation strategy, architecture, orchestration, LLM as a judge, and observability.",
+      "url": "https://gosu.team/blog/how-to-build-an-ai-agent",
+      "map": null
+    },
+    {
+      "id": "2026-08-a-consumer-app-for-web-ios-and-android",
+      "date": "2026-08-21",
+      "when": "August–November 2026",
+      "kind": "Product",
+      "topics": [
+        "Building software",
+        "Pricing"
+      ],
+      "title": "A consumer app for web, iOS and Android",
+      "summary": "Specified and built from 147 written tasks; 258 of the 267 commits are mine. The web app is live; the iOS build is not in the App Store.",
+      "url": "https://sergeykeller.com/work/#own",
+      "map": "app"
+    },
+    {
+      "id": "2026-08-speaker-xmentor-day",
+      "date": "2026-08-19",
+      "when": "August 2026",
+      "kind": "Talk",
+      "topics": [
+        "Startups and juries"
+      ],
+      "title": "Speaker, XMENTOR DAY",
+      "summary": "One of the speakers in the opening discussion of the season, in Warsaw.",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7496243897258438656/",
+      "map": null
+    },
+    {
+      "id": "2026-07-vibeplg",
+      "date": "2026-07-27",
+      "when": "2026",
+      "kind": "Product",
+      "topics": [
+        "Building software",
+        "Activation"
+      ],
+      "title": "VibePLG",
+      "summary": "A SaaS on Cloudflare Workers with an AI agent. Sole engineer. In production, pre-launch.",
+      "url": "https://vibeplg.com/",
+      "map": "yard"
+    },
+    {
+      "id": "2026-03-juror-ie-venture-day-poland-2026",
+      "date": "2026-03-03",
+      "when": "3 March 2026",
+      "kind": "Jury",
+      "topics": [
+        "Startups and juries"
+      ],
+      "title": "Juror, IE Venture Day Poland 2026",
+      "summary": "On the jury of IE University’s startup competition in Warsaw.",
+      "url": "https://www.ie.edu/entrepreneurship/news-and-events/venture-day-poland-2026/",
+      "map": "hall"
+    },
+    {
+      "id": "2026-02-how-to-go-viral-on-x-part-2",
+      "date": "2026-02-14",
+      "when": "14 February 2026",
+      "kind": "Article",
+      "topics": [
+        "Getting found"
+      ],
+      "title": "How to go viral on X, part 2",
+      "summary": "A second look at how X ranks posts.",
+      "url": "https://gosu.team/blog/how-to-go-viral-on-x-part-2",
+      "map": null
+    },
+    {
+      "id": "2026-01-how-to-go-viral-on-x",
+      "date": "2026-01-04",
+      "when": "4 January 2026",
+      "kind": "Article",
+      "topics": [
+        "Getting found"
+      ],
+      "title": "How to go viral on X",
+      "summary": "What X’s published ranking code says about reach.",
+      "url": "https://gosu.team/blog/how-to-go-viral-on-x-twitter",
+      "map": null
+    },
+    {
+      "id": "2025-06-the-statistical-significance-trap",
+      "date": "2025-06-08",
+      "when": "8 June 2025",
+      "kind": "Article",
+      "topics": [
+        "Experiments with little traffic"
+      ],
+      "title": "The statistical significance trap",
+      "summary": "What a startup can decide from 25 users and one purchase, and why waiting for certainty is a decision too.",
+      "url": "https://gosu.team/blog/the-statistical-significance-trap-could-kill-your-startup-before-you-reach-profitability",
+      "map": null
+    },
+    {
+      "id": "2025-03-senior-product-manager-wallarm",
+      "date": "2025-03-01",
+      "when": "March 2025 – January 2026",
+      "kind": "Role",
+      "topics": [
+        "Activation",
+        "Pricing"
+      ],
+      "title": "Senior Product Manager, Wallarm",
+      "summary": "Product and growth for API Attack Surface Management and the open-source GoTestWAF.",
+      "url": "https://sergeykeller.com/work/#wallarm",
+      "map": "gate"
+    },
+    {
+      "id": "2024-01-growth-advisor-pibox",
+      "date": "2024-01-01",
+      "when": "January 2024 – February 2025",
+      "kind": "Role",
+      "topics": [
+        "Activation"
+      ],
+      "title": "Growth Advisor, Pibox",
+      "summary": "Growth advice for a music production and collaboration product.",
+      "url": null,
+      "map": "pibox"
+    },
+    {
+      "id": "2023-10-bridge",
+      "date": "2023-10-01",
+      "when": "October 2023",
+      "kind": "Product",
+      "topics": [
+        "Activation"
+      ],
+      "title": "Bridge",
+      "summary": "A no-code builder for customer journeys. Launched on Product Hunt in October 2023. It found no early adopters willing to pay. Retired.",
+      "url": "https://www.producthunt.com/posts/bridge-5f7494a8-e152-47d5-9b49-59e47a2b41ee",
+      "map": "bridge"
+    },
+    {
+      "id": "2023-07-how-an-angel-syndicates-committee-evaluates",
+      "date": "2023-07-06",
+      "when": "6 July 2023",
+      "kind": "Talk",
+      "topics": [
+        "Startups and juries"
+      ],
+      "title": "How an angel syndicate’s committee evaluates startups",
+      "summary": "A short talk in English at Ū Hub Pitch Day #4.",
+      "url": "https://www.youtube.com/watch?v=rLWOkT4jXUU&t=440s",
+      "map": null
+    },
+    {
+      "id": "2023-02-product-growth-gosu-team",
+      "date": "2023-02-01",
+      "when": "Since February 2023",
+      "kind": "Role",
+      "topics": [
+        "Activation",
+        "Building software"
+      ],
+      "title": "Product & Growth, gosu.team",
+      "summary": "Product and growth work, and the blog where most of my articles are.",
+      "url": "https://gosu.team/",
+      "map": "studio"
+    },
+    {
+      "id": "2022-04-badideas-fund-angel-syndicate",
+      "date": "2022-04-01",
+      "when": "2022–2023",
+      "kind": "Jury",
+      "topics": [
+        "Startups and juries"
+      ],
+      "title": "BADideas.fund angel syndicate",
+      "summary": "Joined the BADideas.fund angel syndicate in 2022 and sat on its syndicate investment committee in 2022–2023.",
+      "url": "https://badideas.fund/",
+      "map": "table"
+    },
+    {
+      "id": "2021-11-senior-growth-product-manager-apollo-io",
+      "date": "2021-11-01",
+      "when": "November 2021 – February 2023",
+      "kind": "Role",
+      "topics": [
+        "Activation",
+        "Experiments with little traffic"
+      ],
+      "title": "Senior Growth Product Manager, Apollo.io",
+      "summary": "Team invites, feature adoption and moving free users to paid plans.",
+      "url": "https://sergeykeller.com/work/#apollo",
+      "map": "launch"
+    },
+    {
+      "id": "2021-04-lead-product-manager-pandadoc",
+      "date": "2021-04-01",
+      "when": "April–November 2021",
+      "kind": "Role",
+      "topics": [
+        "Activation"
+      ],
+      "title": "Lead Product Manager, PandaDoc",
+      "summary": "Led the Core track: 3 product managers and 4 engineering teams.",
+      "url": "https://sergeykeller.com/work/#pandadoc",
+      "map": "junction"
+    },
+    {
+      "id": "2021-02-three-reforge-programs",
+      "date": "2021-02-01",
+      "when": "2020–2021",
+      "kind": "Course",
+      "topics": [
+        "Pricing",
+        "Experiments with little traffic"
+      ],
+      "title": "Three Reforge programs",
+      "summary": "Monetization and Pricing, Experimentation and Testing, and Product Strategy.",
+      "url": null,
+      "map": "reforge"
+    },
+    {
+      "id": "2020-08-growth-advisor-salto-network",
+      "date": "2020-08-01",
+      "when": "August 2020 – July 2021",
+      "kind": "Role",
+      "topics": [
+        "Activation"
+      ],
+      "title": "Growth Advisor, Salto Network",
+      "summary": "Growth advice for founders in an invite-only network.",
+      "url": null,
+      "map": "salto"
+    },
+    {
+      "id": "2020-05-mentor-on-growthmentor",
+      "date": "2020-05-01",
+      "when": "Since May 2020",
+      "kind": "Mentoring",
+      "topics": [
+        "Startups and juries",
+        "Activation"
+      ],
+      "title": "Mentor on GrowthMentor",
+      "summary": "Free calls on product and growth. Rated 4.88 from 6 reviews.",
+      "url": "https://www.growthmentor.com/mentors/sergey-keller",
+      "map": "mentor"
+    },
+    {
+      "id": "2020-02-working-with-customer-churn",
+      "date": "2020-02-27",
+      "when": "27 February 2020",
+      "kind": "Talk",
+      "topics": [
+        "Churn"
+      ],
+      "title": "Working with customer churn",
+      "summary": "A talk at ProductTank Minsk on how a product team works with churn. In Russian, with an English summary of the slides.",
+      "url": "https://sergeykeller.com/churn/",
+      "map": "stage"
+    },
+    {
+      "id": "2019-10-growth-product-manager-pandadoc",
+      "date": "2019-10-01",
+      "when": "October 2019 – April 2021",
+      "kind": "Role",
+      "topics": [
+        "Activation",
+        "Churn",
+        "Experiments with little traffic"
+      ],
+      "title": "Growth Product Manager, PandaDoc",
+      "summary": "On PandaDoc’s first growth team. Part of the team that launched Free eSign.",
+      "url": "https://sergeykeller.com/work/#pandadoc",
+      "map": "greenhouse"
+    },
+    {
+      "id": "2019-04-growth-team-lead-pandadoc",
+      "date": "2019-04-01",
+      "when": "April–October 2019",
+      "kind": "Role",
+      "topics": [
+        "Experiments with little traffic",
+        "Activation"
+      ],
+      "title": "Growth Team Lead, PandaDoc",
+      "summary": "Three engineers, one designer, and an A/B testing pipeline in plain SQL.",
+      "url": "https://sergeykeller.com/work/#pandadoc",
+      "map": "greenhouse"
+    },
+    {
+      "id": "2018-03-deep-learning-courses",
+      "date": "2018-03-01",
+      "when": "2017–2018",
+      "kind": "Course",
+      "topics": [
+        "Data"
+      ],
+      "title": "Deep learning courses",
+      "summary": "Applications of Deep Learning from NVIDIA and the Deep Learning Specialization on Coursera.",
+      "url": null,
+      "map": "deeplearning"
+    },
+    {
+      "id": "2018-01-data-scientist-pandadoc",
+      "date": "2018-01-01",
+      "when": "January 2018 – April 2019",
+      "kind": "Role",
+      "topics": [
+        "Data"
+      ],
+      "title": "Data Scientist, PandaDoc",
+      "summary": "Moved from engineering to data: product metrics, company dashboards, and topic modelling of user feedback.",
+      "url": "https://sergeykeller.com/work/#pandadoc",
+      "map": "observatory"
+    },
+    {
+      "id": "2016-07-software-engineer-pandadoc",
+      "date": "2016-07-01",
+      "when": "July 2016 – January 2018",
+      "kind": "Role",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Software Engineer, PandaDoc",
+      "summary": "Joined PandaDoc in 2016 as the first full-stack engineer on product development.",
+      "url": "https://sergeykeller.com/work/#pandadoc",
+      "map": "workshop"
+    },
+    {
+      "id": "2016-02-elm-cheat-sheet",
+      "date": "2016-02-07",
+      "when": "7 February 2016",
+      "kind": "Open source",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Elm cheat sheet",
+      "summary": "An overview of the Elm language’s syntax and features. About 950 stars.",
+      "url": "https://github.com/izdi/elm-cheat-sheet",
+      "map": "elm"
+    },
+    {
+      "id": "2015-08-software-engineer-wargaming-net",
+      "date": "2015-08-01",
+      "when": "August 2015 – July 2016",
+      "kind": "Role",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Software Engineer, Wargaming.net",
+      "summary": "Backend engineer on the sign-in and registration service.",
+      "url": null,
+      "map": "wargaming"
+    },
+    {
+      "id": "2015-03-django-slack-oauth",
+      "date": "2015-03-23",
+      "when": "23 March 2015",
+      "kind": "Open source",
+      "topics": [
+        "Building software"
+      ],
+      "title": "django-slack-oauth",
+      "summary": "Slack sign-in for Django projects. On PyPI since 2015.",
+      "url": "https://pypi.org/project/django-slack-oauth/",
+      "map": "elm"
+    },
+    {
+      "id": "2014-04-software-engineer-itransition-and-xim",
+      "date": "2014-04-01",
+      "when": "2014–2015",
+      "kind": "Role",
+      "topics": [
+        "Building software"
+      ],
+      "title": "Software Engineer, Itransition and XIM",
+      "summary": "A deal collaboration platform for a Danish startup, then the backend of a smart-home prototype.",
+      "url": null,
+      "map": "itransition"
+    }
+  ]
+}
