@@ -2269,7 +2269,6 @@ W.mist = {
 };
 W.tiles.on('reveal', (tx, tz) => W.mist.reveal(tx, tz)).on('build', (tx, tz, tile) => W.mist.build(tx, tz, tile));
 
-/* written by tools/cast.mjs from a private file: role word and group key only: this build leaves the names out. Do not edit, do not add fields. */
 W.CAST = [
   {"n":"","r":"Engineer","g":"pandadoc"},
   {"n":"","r":"Engineer","g":"pandadoc"},
@@ -3556,13 +3555,13 @@ W.places.office = {
     for (const q of [-1, 1]) { g.push().at(q * (w / 2 - th / 2), 0, zc, q * H); K.wall(g, 0, y, 0, d, h, th, side, { c: cream }); for (const k of side) K.window(g, k.x, y + k.y, 0, k.w, k.h, { d: th + .1, f: C.iron }); g.pop(); g.box(q * (w / 2 - .3), y, z1 - th / 2, .6, h, th, { c: cream }); }
     g.box(0, .25, z0 + .27, w - .5, .12, .05, { c: tone(C.woodL, -.2) });
 
-    /* ---- the wall screen: a funnel on the left, a line on the right. No words in this room: he wants his present work kept abstract (31 December 2026) ---- */
+    /* ---- the wall screen: a funnel on the left, a line on the right. ---- */
     const sx = -.75, sy = 1.98, sw = 5.7, sh = 2.1, sz = z0 + .32; p.scr = { x: sx, y: sy, z: sz };
     K.screen(g, sx, sy, sz, sw, sh, 'of-wall', (c, W_, H_) => {
       const u = H_ / 210, box = (x, y, w, h, k) => { c.fillStyle = k; c.beginPath(); c.roundRect(x * u, y * u, w * u, h * u, 7 * u); c.fill(); }; c.fillStyle = panel; c.fillRect(0, 0, W_, H_);
       box(12, 12, 262, 186, card); box(286, 12, 272, 186, card);
       for (const [x, k] of [[250, '#ffb84d'], [234, '#5d6b86'], [534, '#7fd6c8'], [518, '#5d6b86']]) { c.fillStyle = k; c.beginPath(); c.arc(x * u, 35 * u, 5 * u, 0, 7); c.fill(); }
-      /* ups and downs without a trend: no result is hinted at */ const P = [[302, 128], [330, 112], [358, 134], [386, 106], [414, 126], [442, 100], [470, 124], [498, 110], [526, 130], [542, 118]]; c.fillStyle = 'rgba(127,214,200,.20)'; c.beginPath(); c.moveTo(302 * u, 184 * u); for (const q of P) c.lineTo(q[0] * u, q[1] * u); c.lineTo(542 * u, 184 * u); c.fill();
+      /* ups and downs without a trend */ const P = [[302, 128], [330, 112], [358, 134], [386, 106], [414, 126], [442, 100], [470, 124], [498, 110], [526, 130], [542, 118]]; c.fillStyle = 'rgba(127,214,200,.20)'; c.beginPath(); c.moveTo(302 * u, 184 * u); for (const q of P) c.lineTo(q[0] * u, q[1] * u); c.lineTo(542 * u, 184 * u); c.fill();
       c.strokeStyle = '#7fd6c8'; c.lineWidth = 6 * u; c.lineJoin = c.lineCap = 'round'; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0] * u, q[1] * u) : c.moveTo(q[0] * u, q[1] * u)); c.stroke();
     }, { px: 210 });
     const at = (px, py) => [(px - 285) / 100, (105 - py) / 100], fz = sz + .05;                 // picture units to metres
@@ -3977,7 +3976,7 @@ W.places.yard = {
     /* scanner: a ring of light carried by the two rails */
     p.ring = p.part(0, .33, rz, g => { g.ring(0, 0, 0, 1.62, .075, { n: 26, m: 4, c: C.steel }); g.glow(1).ring(0, 0, 0, 1.53, .045, { n: 26, m: 4, c: ice }).glow(0); for (const q of [-1, 1]) { g.box(q * 1.86, -.04, 0, .4, .12, .12, { c: C.steel }); g.box(q * 2.12, .0, 0, .3, .32, .34, { c: blue, b: .04 }); } });
 
-    /* lamps that light up as each item is looked at. White means "checked", not "passed": the audit's score is not public. Red is the one bypass he reproduced */
+    /* lamps that light up as each item is looked at. White: checked. Red: the one bypass that was reproduced as a failing test */
     p.lit = p.lampAt.map(([x, y], i) => p.part(x, y, bz + .3, g => { g.glow(1); face(g, .32, .012, 14, i === 14 ? '#ff4a3c' : '#ffe2a6'); face(g, .17, .022, 9, i === 14 ? '#ffb0a0' : '#fff8e6'); g.glow(0); }));
 
     /* two small robots run the course */
@@ -4201,7 +4200,7 @@ W.toolModel = (g, id) => {
 };
 const Hero = W.hero = {
   x: 0, y: 0, z: 0, ry: 0, v: 0, vx: 0, vz: 0, route: null, along: 0, cruise: 4.6, keys: { x: 0, z: 0, run: false }, s: 0, maxS: 0, near: null, inside: null, tools: {}, fly: [], moved: 0, day: 0,
-  look: { skin: '#f0c8a4', hair: '#b17d4d', bald: true, moustache: true, shirt: '#f0b9ba', collar: '#fbd9d6', pants: '#34405a', shoes: '#4a3a34', seed: 1 },   // no backpack for now (his wish, 31 December 2026); pack: '#c9962f' brings it back
+  look: { skin: '#f0c8a4', hair: '#b17d4d', bald: true, moustache: true, shirt: '#f0b9ba', collar: '#fbd9d6', pants: '#34405a', shoes: '#4a3a34', seed: 1 },   // pack: '#c9962f' here gives him a backpack
   init() {
     const f = this.fig = new Figure(this.look), g = f.g; TOOLS.forEach((id, i) => { g.bone(12 + i); W.toolModel(g, id); }); g.bone(0);
     f.mesh = R.addDynamic(g, f.bones, { wr: 6, wc: [0, 0, 0], person: true }); this.seat = [[-.235, .02, -.13, 0, Math.PI / 2, 0], [.245, -.02, -.12, 0, -Math.PI / 2, 0], [-.09, .40, -.13, 0, .3, .1], [.12, .42, -.12, 0, -.25, -.12]].map(a => new Mat().t(a[0], a[1], a[2]).ry(a[4]).rz(a[5]).s(a[1] > .3 ? 1.05 : .9)); this.tmp = new Mat(); this.hid = new Float32Array(16);
@@ -4477,10 +4476,8 @@ W.walkTo = (x, z, again = false) => {
 };
 
 /* ---- the people of the tile world -------------------------------------------------------------------
-   W.CAST (src/33-cast.js, written by tools/cast.mjs) holds first name, role word and group key of real people, nothing else.
-   Rules: only first name and role are ever shown; looks come from the index, never from the name; nobody speaks;
-   W.castNames = false (or ?names=0) drops the names. A person is a small record that is kept for good (where he stands, where
-   his home spot is, what he was told); his figure exists only while the tile under him is built. Unnamed townsfolk are made
+   W.CAST is the list of figures: a role word and a group key each. Looks come from the index; nobody speaks. A person is a small record that is kept for good (where he stands, where
+   his home spot is, what he was told); his figure exists only while the tile under him is built. Townsfolk are made
    from a hamlet tile's seed the first time it is built. Selecting and ordering: src/67-command.js. */
 W.castNames = !/[?&]names=0(&|$)/.test(location.search);
 W.CAST = W.CAST || []; if (!W.castNames) for (const c of W.CAST) c.n = '';
@@ -4541,7 +4538,7 @@ const People = W.people = {
     return out;
   },
   add(o) { const p = { c: null, role: '', g: '', home: null, mode: 'home', route: null, along: 0, v: 0, dest: null, f: null, tag: true, att: 0, turn: 0, lookTo: 0, ...o }; p.i = o.i ?? this.list.length; p.id = this.list.length; p.y = W.nav.y(p.x, p.z); p.ph = (this.hash(p.i * 7 + 3) % 1000) / 100; p.h = 1.92 * (.9 + ((p.i * 7) % 11) / 50); p.hx = p.x; p.hz = p.z; p.hry = p.ry; p.rx = p.x; p.rz = p.z; this.list.push(p); return p; },
-  /* the named people: every one to an experience of his group, dealt by role where the group has several */
+  /* the people of the list: every one to an experience of his group, dealt by role where the group has several */
   plan() {
     const t0 = performance.now(), C = this.content = W.CONTENT || this.FALLBACK, G = C.groups || {}, S = this.stats, by = {}, cnt = {}, rest = []; S.placed = {}; S.unplaced = {}; S.at = {};
     const put = (c, i, id) => { (by[id] = by[id] || []).push([c, i]); cnt[id] = (cnt[id] || 0) + 1; };
@@ -4633,7 +4630,7 @@ const People = W.people = {
     }
     this.stats.on = seen; this.tags(t);
   },
-  /* ---- tags: first name and role ---- */
+  /* ---- tags ---- */
   ui() {
     if (this.box) return; const box = this.box = document.createElement('div'); box.id = 'folk'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
     for (let k = 0; k < this.SLOTS; k++) { const e = document.createElement('div'), u = document.createElement('u'), i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('span'); e.className = 'who'; i.append(b, s); e.append(u, i); box.append(e); this.slots.push({ e, i, u, b, s, p: null, on: false, dot: false, t: 0, c: -1, w: 0, h: 0 }); }
