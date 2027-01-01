@@ -140,9 +140,10 @@ html:not(.live) .key,html:not(.live) .roadhead,html:not(.live) #road,html:not(.l
 
 /* name tags on the map, in the far view */
 #pins{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden} .mapped #pins{opacity:1;visibility:visible}
-.pin{position:absolute;left:0;top:0;will-change:transform} .pin button{pointer-events:auto;position:absolute;transform:translate(-50%,calc(-100% - var(--up,0px)));display:block;padding:4px 8px;border-radius:8px;background:var(--paper);box-shadow:0 1px 2px rgba(34,30,20,.18),0 4px 14px rgba(34,30,20,.24);text-align:center;white-space:nowrap;transition:transform .25s var(--ease);border-top:4px solid var(--dot)}
-.pin::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:var(--up,0px);background:var(--paper);transition:height .25s;box-shadow:0 0 3px rgba(34,30,20,.35)}
-.pin button::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--paper);transform:rotate(45deg);border-radius:2px} .pin b{display:block;font:500 11px/14px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)} .pin span{display:block;font-size:13px;line-height:16px;font-weight:500}
+.pin{position:absolute;left:0;top:0;will-change:transform} .pin button{pointer-events:auto;position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - var(--up,0px)));display:block;padding:4px 8px;border-radius:8px;background:var(--paper);box-shadow:0 1px 2px rgba(34,30,20,.18),0 4px 14px rgba(34,30,20,.24);text-align:center;white-space:nowrap;transition:transform .25s var(--ease);border-top:4px solid var(--dot)}
+/* the line from a raised tag down to its milestone: all of them lie under all the tags */
+.stem{position:absolute;left:-1px;top:0;width:2px;height:0;z-index:0;will-change:transform} .stem::before{content:"";position:absolute;left:0;bottom:100%;width:2px;height:100%;background:var(--paper);box-shadow:0 0 3px rgba(34,30,20,.35)}
+.pin button::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--paper);transform:rotate(45deg);border-radius:2px} .pin b{display:block;font:500 11px/14px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)} .pin span{display:block;font-size:13px;line-height:16px;font-weight:500}
 .pin.now button{background:var(--btn);color:var(--btnink)} .pin.now button::after{background:var(--btn)} .pin.now b{color:inherit;opacity:.8} @media (hover:hover){.pin:hover{z-index:60!important}.pin button:hover{box-shadow:0 0 0 2px var(--dot),0 6px 18px rgba(34,30,20,.34)}}
 .pin.you{z-index:2} .pin.you em{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#c4553f;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(0,0,0,.4)}
 .pin button{animation:pin .3s var(--ease)} @keyframes pin{from{opacity:0}}
@@ -4406,7 +4407,7 @@ Cam.goal1 = function () {
   const sp = clamp(H.v / 5); return { x: H.x + Math.sin(H.ry) * 1.6 * sp, y: H.y + 1, z: H.z + Math.cos(H.ry) * 1.6 * sp, zoom: wz, ox: B.ox, oy: B.oy };
 };
 /* a drag: dx, dy in CSS pixels. The land has no edge; the picture may be pushed 160 m from the walker. */
-Cam.drag = function (dx, dy) { const c = this.cur; if (!c || this.mode === 'whole') return; const z = c.zoom * (W.px || 3), p = this.pan; this.idle = 0; p[0] = clamp(p[0] - dx / z, -160, 160); p[1] = clamp(p[1] + dy / z, -160, 160); };
+Cam.drag = function (dx, dy) { const c = this.cur; if (!c || this.mode === 'whole') return; const z = c.zoom * (W.px || 3), p = this.pan; this.idle = 0; this.back = false; p[0] = clamp(p[0] - dx / z, -160, 160); p[1] = clamp(p[1] + dy / z, -160, 160); };
 
 /* ---- the whole map: the view the page opens in ----
    All of the road's land (TL.field) fits the free part of the window. In the walking views a texel is W.PX CSS pixels; at that size a map this large would be
@@ -4433,8 +4434,9 @@ Cam.steps2 = function (a, g) {
 };
 Cam.tick = function (dt) {
   this.idle += dt; const g = this.goal(), H = W.hero, p = this.pan, r = R.cr, u = R.cu; if (!this.cur) this.cur = { ...g }; const c = this.cur;
-  /* the walker moves again: the picture comes back to him */
-  if (!this.held && (p[0] || p[1]) && (H.route || H.keys.x || H.keys.z || H.v > .5)) { if (this.calm) p[0] = p[1] = 0; else { const lim = .6 / c.zoom; for (const i of [0, 1]) { p[i] = damp(p[i], 0, 6, dt); if (Math.abs(p[i]) < lim) p[i] = 0; } } }
+  /* the walker moves again: the picture comes back to him, all the way, also when he stops before it is there */
+  if (this.held || (!p[0] && !p[1])) this.back = false; else if (H.route || H.keys.x || H.keys.z) this.back = true;
+  if (this.back) { if (this.calm) p[0] = p[1] = 0; else { const lim = .6 / c.zoom; for (const i of [0, 1]) { p[i] = damp(p[i], 0, 6, dt); if (Math.abs(p[i]) < lim) p[i] = 0; } } }
   if (this.k < 1) {
     const a = this.from; let L = this.ladder; if (!L || L[L.length - 1][0] !== g.zoom || L[L.length - 1][1] !== g.S) { L = this.ladder = a.zoom === g.zoom && a.S === g.S ? [[g.zoom, g.S]] : this.steps2(a, g); this.T = Math.max(.42, L.length * this.beat); }
     this.k = Math.min(1, this.k + dt / this.T); const q = this.k, n = L.length, za = a.zoom * a.S, zg = g.zoom * g.S;
@@ -4449,6 +4451,7 @@ Cam.tick = function (dt) {
 };
 /* the view that has just been set comes in at a point: the ground q that lay under the pointer (x, y in CSS pixels) stays there */
 Cam.about = function (q, x, y) {
+  this.back = false;
   const g = this.goal(), f = this.free, px = g.S / (devicePixelRatio || 1), r = R.cr, u = R.cu, p = this.pan, a = this.from, dot = (v, w) => v[0] * w.x + v[1] * (w.y || 0) + v[2] * w.z;
   p[0] = clamp(dot(r, q) - ((x - f.w / 2) / px - g.ox) / g.zoom - dot(r, g), -300, 300); p[1] = clamp(dot(u, q) - ((f.h / 2 - y) / px - g.oy) / g.zoom - dot(u, g), -300, 300);
   if (this.k < 1 && a) { a.x -= r[0] * p[0] + u[0] * p[1]; a.y -= r[1] * p[0] + u[1] * p[1]; a.z -= r[2] * p[0] + u[2] * p[1]; }
@@ -4860,7 +4863,7 @@ const UI = W.ui = {
       /* a row of the list and a name tag on the map are jumps: he stands there at once and the story is open (W.jump). With people selected a name tag sends them instead (src/67-command.js) */
       const dot = `--dot:var(--d${m.def.tone})`, name = [m.when, m.title, m.role].filter(Boolean).join(', '), sub = m.role || extra[m.id] || '', jump = () => W.jump(m.id), go = () => (W.goPlace ? W.goPlace(m.id, true) : W.jump(m.id));
       m.row = el('li', { class: (m.side ? 'side' : '') + (i && m.year && this.list[i - 1].year === m.year ? ' same' : ''), style: dot }, el('button', { type: 'button', on: jump }, el('span', { class: 'y' }, m.year), el('span', { class: 'd' }), el('span', {}, el('span', { class: 't' }, m.title), ...(sub ? [el('span', { class: 'r' }, sub)] : [])))); road.append(m.row);
-      m.pin = el('div', { class: 'pin', style: dot }, el('button', { type: 'button', 'aria-label': 'Go to ' + name, on: go }, el('b'), el('span', {}, m.short))); pins.append(m.pin);
+      m.pin = el('div', { class: 'pin', style: dot }, el('button', { type: 'button', 'aria-label': 'Go to ' + name, on: go }, el('b'), el('span', {}, m.short))); m.stem = el('i', { class: 'stem', 'aria-hidden': 'true' }); pins.append(m.stem, m.pin);
     });
     this.you = el('div', { class: 'pin you' }, el('em')); pins.append(this.you);
     const on = (s, f) => $(s).addEventListener('click', f); on('#go', () => W.begin()); on('#next', () => W.step(1)); on('#prev', () => W.step(-1)); on('#onward', () => W.step(1)); on('#all', () => { this.home(true); W.whole(); }); on('#mapbtn', () => W.map()); on('#enter', () => W.enter()); on('#fold', () => this.fold()); on('#minifold', () => this.foldMap()); on('#head .me', e => { e.preventDefault(); this.fold(false); this.home(); W.whole(); });
@@ -4900,7 +4903,9 @@ const UI = W.ui = {
   layout() {
     const w = innerWidth, h = innerHeight, n = this.narrow = this.phone = matchMedia('(max-width:899px)').matches, land = n && matchMedia('(max-height:480px) and (orientation:landscape)').matches, f = Cam.free, root = document.documentElement;
     /* a width the reader has dragged holds as far as the window allows: the panel is never under 320 wide and never over half the window */
-    if (n || !this.prefs.pw) root.style.removeProperty('--pw'); else root.style.setProperty('--pw', Math.round(clamp(this.prefs.pw, 336, Math.max(336, Math.min(656, w * .5)))) + 'px');
+    /* without one the panel is as wide as the handle allows (640), as long as 820 stay for the map with its name tags; from there down to 388 it gives way */
+    const pw0 = this.prefs.pw || (w > 1120 ? clamp(w - 824, 404, 656) : 0);
+    if (n || !pw0) root.style.removeProperty('--pw'); else root.style.setProperty('--pw', Math.round(clamp(pw0, 336, Math.max(336, Math.min(656, w * .5)))) + 'px');
     $('#grip').hidden = !n || land; f.w = w; f.h = h; f.r = w;
     if (!n) { const pw = parseFloat(getComputedStyle(root).getPropertyValue('--pw')) || 0; f.l = pw + 4; f.t = 24; f.b = h; $('#size').setAttribute('aria-valuenow', Math.max(0, Math.round(pw - 16))); $('#size').setAttribute('aria-valuemax', Math.round(Math.max(336, Math.min(656, w * .5)) - 16)); }   // folded, --pw is 0 (src/page.css)
     else if (land) { f.l = w * .44; f.t = 44; f.b = h; }
@@ -4931,8 +4936,27 @@ const UI = W.ui = {
   live() { $('#tools').hidden = false; this.layout(); },   // the map card is there from the first frame
   /* names side by side would cover each other: every second one steps up. Those nearer the viewer lie on top */
   spread() {
+    if (this.all && !this.dots) { this.seat(); return; }
     const P = this.list.filter(m => m.at && m.pin.style.display !== 'none').sort((a, b) => a.at[0] - b.at[0]), done = []; if (!this.pw) { this.pw = 1; for (const m of this.list) m.bw = 0; } for (const m of P) if (!m.bw) { m.bw = m.pin.firstChild.offsetWidth; m.bh = m.pin.firstChild.offsetHeight; }
-    for (const m of P) { let up = 0; if (!this.dots) for (let k = 0; k < 4; k++) { const gap = this.all ? 1 : 5, hit = done.find(q => Math.abs(q.at[0] - m.at[0]) < (q.bw + m.bw) / 2 + 3 && Math.abs((q.at[1] - q.up) - (m.at[1] - up)) < (q.bh + m.bh) / 2 + gap); if (!hit) break; up = Math.max(up, m.at[1] - (hit.at[1] - hit.up) + (hit.bh + m.bh) / 2 + 7); } m.up = up; done.push(m); m.pin.style.setProperty('--up', Math.round(up) + 'px'); m.pin.style.zIndex = Math.round(m.at[1] / 20); }
+    for (const m of P) { let up = 0; if (!this.dots) for (let k = 0; k < 4; k++) { const gap = this.all ? 1 : 5, hit = done.find(q => Math.abs(q.at[0] - m.at[0]) < (q.bw + m.bw) / 2 + 3 && Math.abs((q.at[1] - q.up) - (m.at[1] - up)) < (q.bh + m.bh) / 2 + gap); if (!hit) break; up = Math.max(up, m.at[1] - (hit.at[1] - hit.up) + (hit.bh + m.bh) / 2 + 7); } m.up = up; done.push(m); this.lift(m, up, 0); m.pin.style.zIndex = Math.round(m.at[1] / 20); }
+  },
+  lift(m, up, dx) { up = Math.round(up); dx = Math.round(dx); m.pin.style.setProperty('--up', up + 'px'); m.pin.style.setProperty('--dx', dx + 'px'); m.stem.style.height = up + 'px'; },
+  /* the whole map: every tag takes the free place nearest to its milestone, straight above it or a little to one side, clear of the other tags, of him and of the page's own things, and rather not
+     on top of another milestone. Three rounds, so that the early ones can give way to the late ones. A tag that finds no place stands on its milestone */
+  seat() {
+    const P = this.list.filter(m => m.at && m.pin.style.display !== 'none'), f = Cam.free, y = this.youAt, stop = (R.keepOut || []).slice(); if (!this.pw) { this.pw = 1; for (const m of this.list) m.bw = 0; } if (y) stop.push([y[0] - 10, y[1] - 10, y[0] + 10, y[1] + 10]);
+    for (const m of P) { if (!m.bw) { m.bw = m.pin.firstChild.offsetWidth; m.bh = m.pin.firstChild.offsetHeight; } m.box = null; }
+    const box = (m, dx, up) => [m.at[0] + dx - m.bw / 2, m.at[1] - up - m.bh, m.at[0] + dx + m.bw / 2, m.at[1] - up], hits = (a, b) => a[0] < b[2] + 2 && a[2] > b[0] - 2 && a[1] < b[3] + 2 && a[3] > b[1] - 2; P.sort((a, b) => b.at[1] - a.at[1]);
+    for (let round = 0; round < 3; round++) for (const m of P) {
+      let best = null, low = 1e9;
+      for (let up = 0; up <= 140 && up < low; up += 4) for (const k of [0, -.2, .2, -.4, .4]) {
+        const dx = k * m.bw, b = box(m, dx, up); let c = up + Math.abs(dx) * .3; if (c >= low || b[0] < f.l + 4 || b[2] > f.r - 4 || b[1] < 4) continue;
+        if (stop.some(q => hits(b, q)) || P.some(q => q !== m && q.box && hits(b, q.box))) continue;
+        for (const q of P) if (q !== m && q.at[0] > b[0] && q.at[0] < b[2] && q.at[1] + 12 > b[1] && q.at[1] + 12 < b[3]) c += 10; if (c < low) { low = c; best = [up, dx, b]; }
+      }
+      if (best) { m.up = best[0]; m.dx = best[1]; m.box = best[2]; } else if (!m.box) { m.up = m.dx = 0; m.box = box(m, 0, 0); }
+    }
+    for (const m of P) { this.lift(m, m.up, m.dx); m.pin.style.zIndex = Math.round(m.at[1] / 20); }
   },
   /* little room for the pins (a narrow window): the year only, the name when the pointer is on one. On the whole map the short year and the name stand in one line */
   setFew(few) { this.few = !!few; this.pw = 0; $('#pins').classList.toggle('few', this.few); for (const m of this.list) m.pin.querySelector('b').textContent = this.few ? (this.all && !m.year ? '' : shortYear(m.year)) : m.year; },
@@ -4945,7 +4969,7 @@ const UI = W.ui = {
     /* where the page's own things lie over the picture: the renderer keeps its word plates out from under them */
     if (!((this.ko = (this.ko || 0) + 1) % 6)) R.keepOut = ['#panel', '#tools', '#enter', '#hint', '#cmd .chips', '#card'].map(q => $(q)).filter(e => e && !e.hidden).map(e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; }).filter(b => b[2] > b[0] && b[3] > b[1]);
     const put = (e, x, y, z, oy = 0) => { const p = R.project(x, y, z), on = p[2] > 0 && p[0] > -.05 && p[0] < 1.05 && p[1] > -.05 && p[1] < 1.05; e.style.display = on ? '' : 'none'; if (on) e.style.transform = `translate(${(p[0] * f.w).toFixed(1)}px,${(p[1] * f.h + oy).toFixed(1)}px)`; return [p[0] * f.w, p[1] * f.h + oy]; };
-    if (map) { for (const m of this.list) { const s = m.stop || (m.stop = W.stopOf(m.id)); if (all ? !W.placeShown(s) : !W.tiles.isRevealed(s.yardTiles[0][0], s.yardTiles[0][1]) && !W.tiles.isRevealed(s.yardTiles[1][0], s.yardTiles[1][1])) { m.pin.style.display = 'none'; m.at = null; continue; } m.at = put(m.pin, s.x, s.y + 5.6, s.z, -4); } /* a hidden experience has no pin */ put(this.you, H.x, H.y + 1, H.z); if (!((this.n = (this.n || 0) + 1) % 12) || !this.pw) this.spread(); }
+    if (map) { for (const m of this.list) { const s = m.stop || (m.stop = W.stopOf(m.id)); if (all ? !W.placeShown(s) : !W.tiles.isRevealed(s.yardTiles[0][0], s.yardTiles[0][1]) && !W.tiles.isRevealed(s.yardTiles[1][0], s.yardTiles[1][1])) { m.pin.style.display = m.stem.style.display = 'none'; m.at = null; continue; } m.at = put(m.pin, s.x, s.y + 5.6, s.z, -4); m.stem.style.transform = m.pin.style.transform; m.stem.style.display = m.pin.style.display; } /* a hidden experience has no pin */ this.youAt = put(this.you, H.x, H.y + 1, H.z); if (!((this.n = (this.n || 0) + 1) % 12) || !this.pw) this.spread(); }
     const e = $('#enter'), n = H.near, show = !map && n && n.kind !== 'start' && H.inside !== n && !H.route && W.started;
     if (show) { if (this.entered !== n.id) { this.entered = n.id; e.firstElementChild.textContent = this.DO[n.id] || 'Step inside'; } const s = n.place ? n.place.base.pt(0, 0, n.d / 2) : [n.x, n.y, n.z]; e.hidden = false; const p = R.project(s[0], s[1] + 2.5, s[2]), w = e.offsetWidth; e.style.transform = `translate(${clamp(p[0] * f.w - w / 2, f.l + 10, f.r - w - 10).toFixed(1)}px,${clamp(p[1] * f.h - 46, f.t + 6, f.b - 60).toFixed(1)}px)`; } else if (!e.hidden) e.hidden = true;
   },
